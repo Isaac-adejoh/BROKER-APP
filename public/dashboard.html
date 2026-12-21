@@ -7,37 +7,49 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        :root {
+            --navy: #0a2239;
+            --sky: #38bdf8;
+            --sky-dark: #0284c7;
+            --bg: #f0f6fc;
+            --surface: #ffffff;
+            --border: #dbeafe;
+            --text: #0a2239;
+            --muted: #475569;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f6fc;
+            background: var(--bg);
             min-height: 100vh;
-            color: #0a2239;
+            color: var(--text);
         }
 
         .header {
-            background: #0a2239;
-            padding: 15px 32px;
-            border-bottom: 3px solid #38bdf8;
+            background: var(--navy);
+            padding: 12px 20px;
+            border-bottom: 3px solid var(--sky);
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
         .header-container {
-            width: 1376px;
-            max-width: none;
+            max-width: 1400px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .logo-area { display: flex; align-items: center; gap: 14px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
         .logo {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
             background: linear-gradient(135deg, #38bdf8, #0284c7);
             border-radius: 50%;
             display: flex;
@@ -45,69 +57,66 @@
             justify-content: center;
         }
 
-        .logo svg { width: 28px; height: 28px; }
-        .logo-text .northfield { font-size: 21px; font-weight: 800; color: #7dd3fc; line-height: 1; letter-spacing: 2px; }
-        .logo-text .investment { font-size: 10px; color: #bae6fd; letter-spacing: 2px; margin-top: 3px; }
+        .logo svg { width: 26px; height: 26px; }
+        .logo-text .northfield { font-size: clamp(15px, 2vw, 20px); font-weight: 800; color: #7dd3fc; line-height: 1.1; letter-spacing: 1.2px; }
+        .logo-text .investment { font-size: 10px; color: #bae6fd; letter-spacing: 1.6px; margin-top: 2px; }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             background: rgba(56, 189, 248, 0.14);
             border: 1px solid rgba(125, 211, 252, 0.35);
-            padding: 7px 16px;
+            padding: 6px 14px;
             border-radius: 40px;
-            white-space: nowrap;
+            flex-wrap: wrap;
         }
 
-        .user-name { color: #e0f2fe; font-weight: 700; font-size: 14px; }
+        .user-name { color: #e0f2fe; font-weight: 700; font-size: 13px; white-space: nowrap; }
         .badge-kyc {
-            font-size: 11px;
-            padding: 3px 10px;
+            font-size: 10px;
+            padding: 3px 9px;
             border-radius: 20px;
             background: #e0f2fe;
             color: #0369a1;
             font-weight: 700;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .logout-btn {
             background: transparent;
             border: 1px solid #f87171;
             color: #fca5a5;
-            padding: 5px 14px;
+            padding: 5px 12px;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
+            font-weight: 600;
             transition: all 0.2s;
         }
         .logout-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
 
-        /* Keep desktop shell geometry across web, tablet, and mobile */
-        .shell-scroll {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
         .shell {
-            width: 1440px;
+            max-width: 1400px;
+            width: 100%;
             margin: 0 auto;
-            padding: 24px 32px;
+            padding: 20px;
             display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 24px;
+            grid-template-columns: 236px minmax(0, 1fr);
+            gap: 20px;
             align-items: start;
+            flex: 1;
         }
 
         .sidebar {
-            background: #ffffff;
+            background: var(--surface);
             border: 1px solid #bae6fd;
             border-top: 4px solid #0ea5e9;
-            border-radius: 18px;
-            padding: 14px;
+            border-radius: 16px;
+            padding: 12px;
             position: sticky;
-            top: 88px;
+            top: 84px;
             box-shadow: 0 8px 24px rgba(10, 34, 57, 0.05);
         }
 
@@ -127,29 +136,31 @@
             gap: 8px;
             margin-bottom: 4px;
             transition: all 0.2s;
+            white-space: nowrap;
         }
-        .nav-btn:hover { background: #f0f9ff; color: #0284c7; }
-        .nav-btn.active { background: #0a2239; color: #7dd3fc; }
+        .nav-btn:hover { background: #f0f9ff; color: var(--sky-dark); }
+        .nav-btn.active { background: var(--navy); color: #7dd3fc; }
 
         .main-content { min-width: 0; }
 
         .welcome-banner {
-            background: #ffffff;
+            background: var(--surface);
             border: 1px solid #bae6fd;
             border-left: 5px solid #0ea5e9;
-            border-radius: 18px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
+            flex-wrap: wrap;
             box-shadow: 0 6px 20px rgba(10, 34, 57, 0.05);
         }
-        .welcome-banner h1 { font-size: 22px; color: #0a2239; }
-        .welcome-banner p { font-size: 13px; color: #475569; margin-top: 4px; }
+        .welcome-banner h1 { font-size: clamp(18px, 2.4vw, 22px); color: var(--navy); }
+        .welcome-banner p { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-        .quick-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .quick-actions { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn-sky {
             background: linear-gradient(135deg, #38bdf8, #0284c7);
             color: #fff;
@@ -160,6 +171,7 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            min-height: 38px;
         }
         .btn-outline {
             background: #f0f9ff;
@@ -171,49 +183,50 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
+            min-height: 38px;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(190px, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
         }
 
         .stat-card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 18px;
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 16px 18px;
             border: 1px solid #bae6fd;
             border-left: 4px solid #0ea5e9;
             box-shadow: 0 4px 16px rgba(10, 34, 57, 0.04);
         }
-        .stat-label { font-size: 12px; color: #475569; margin-bottom: 6px; font-weight: 600; }
-        .stat-value { font-size: 24px; font-weight: 800; color: #0a2239; }
-        .stat-sub { font-size: 11px; color: #0284c7; margin-top: 4px; }
+        .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+        .stat-value { font-size: clamp(20px, 2.3vw, 24px); font-weight: 800; color: var(--navy); }
+        .stat-sub { font-size: 11px; color: var(--sky-dark); margin-top: 4px; }
 
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(320px, 1fr)); gap: 18px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
         .card {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 20px;
-            border: 1px solid #dbeafe;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
             box-shadow: 0 5px 20px rgba(10, 34, 57, 0.05);
         }
         .card h3 {
-            color: #0a2239;
+            color: var(--navy);
             font-size: 17px;
             margin-bottom: 14px;
             padding-bottom: 8px;
-            border-bottom: 2px solid #38bdf8;
+            border-bottom: 2px solid var(--sky);
             display: inline-block;
         }
 
         .stocks-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 14px;
         }
 
@@ -221,12 +234,12 @@
             background: #f8fafc;
             border: 1px solid #bae6fd;
             border-radius: 14px;
-            padding: 16px;
+            padding: 15px;
         }
-        .stock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .stock-name { font-weight: 700; color: #0a2239; font-size: 15px; }
-        .stock-change { font-size: 11px; padding: 3px 8px; border-radius: 20px; background: #e0f2fe; color: #0369a1; font-weight: 700; }
-        .stock-price { font-size: 21px; font-weight: 800; color: #0284c7; margin-bottom: 10px; }
+        .stock-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .stock-name { font-weight: 700; color: var(--navy); font-size: 15px; }
+        .stock-change { font-size: 11px; padding: 3px 8px; border-radius: 20px; background: #e0f2fe; color: #0369a1; font-weight: 700; white-space: nowrap; }
+        .stock-price { font-size: 21px; font-weight: 800; color: var(--sky-dark); margin-bottom: 10px; }
         .stock-actions { display: flex; gap: 8px; }
         .stock-actions input { width: 82px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
 
@@ -239,12 +252,13 @@
             border-radius: 8px;
             font-weight: 700;
             cursor: pointer;
+            min-height: 36px;
         }
         .sell-btn { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
             margin-top: 10px;
         }
@@ -254,7 +268,7 @@
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
-            color: #0a2239;
+            color: var(--navy);
             font-size: 13px;
             font-family: inherit;
         }
@@ -264,18 +278,18 @@
             box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
         }
 
-        .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-        th { background: #f0f9ff; color: #0a2239; font-weight: 700; }
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+        th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f0f9ff; color: var(--navy); font-weight: 700; }
 
-        .profit, .approved, .succeeded { color: #0284c7; font-weight: 700; }
+        .profit, .approved, .succeeded { color: var(--sky-dark); font-weight: 700; }
         .loss, .rejected, .failed { color: #dc2626; font-weight: 700; }
         .pending { color: #d97706; font-weight: 700; }
 
         .alloc-bar { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; margin: 10px 0 14px; }
-        .alloc-seg-eq { background: #0284c7; }
-        .alloc-seg-etf { background: #38bdf8; }
+        .alloc-seg-eq { background: var(--sky-dark); }
+        .alloc-seg-etf { background: var(--sky); }
         .alloc-seg-cash { background: #94a3b8; }
 
         .notice-item {
@@ -287,25 +301,26 @@
             font-size: 13px;
         }
 
-        /* Invoice-style receipt */
         .invoice-card {
             margin-top: 16px;
-            background: #ffffff;
+            background: var(--surface);
             border: 1px solid #cbd5e1;
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px;
             box-shadow: 0 4px 14px rgba(10, 34, 57, 0.05);
         }
         .invoice-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
             border-bottom: 2px dashed #cbd5e1;
             padding-bottom: 14px;
             margin-bottom: 14px;
         }
-        .invoice-title { font-size: 16px; font-weight: 800; color: #0a2239; letter-spacing: 0.5px; }
-        .invoice-meta { font-size: 12px; color: #475569; margin-top: 4px; }
+        .invoice-title { font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; }
+        .invoice-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
         .invoice-stamp {
             padding: 5px 12px;
             border-radius: 6px;
@@ -313,30 +328,31 @@
             font-weight: 800;
             letter-spacing: 1px;
             border: 2px solid currentColor;
+            white-space: nowrap;
         }
-        .invoice-stamp.succeeded, .invoice-stamp.approved { color: #0284c7; background: #f0f9ff; }
+        .invoice-stamp.succeeded, .invoice-stamp.approved { color: var(--sky-dark); background: #f0f9ff; }
         .invoice-stamp.failed, .invoice-stamp.rejected { color: #dc2626; background: #fef2f2; }
         .invoice-stamp.pending { color: #d97706; background: #fffbeb; }
-        .invoice-rows { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .invoice-rows { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 0; }
         .invoice-rows td { padding: 8px 4px; border-bottom: 1px solid #f1f5f9; }
-        .invoice-total td { font-weight: 800; font-size: 15px; color: #0a2239; border-top: 2px solid #0a2239; border-bottom: none; padding-top: 10px; }
+        .invoice-total td { font-weight: 800; font-size: 15px; color: var(--navy); border-top: 2px solid var(--navy); border-bottom: none; padding-top: 10px; }
 
-        /* Watchlist cards underneath */
         .watchlist-list {
             margin-top: 16px;
             display: grid;
-            grid-template-columns: repeat(3, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
             gap: 12px;
         }
         .watchlist-item {
             background: #f8fafc;
             border: 1px solid #bae6fd;
-            border-left: 4px solid #0284c7;
+            border-left: 4px solid var(--sky-dark);
             border-radius: 12px;
-            padding: 14px;
+            padding: 13px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
         .remove-chip {
             background: #fee2e2;
@@ -349,12 +365,11 @@
             cursor: pointer;
         }
 
-        /* Live support chat */
         .chat-box {
             border: 1px solid #bae6fd;
             border-radius: 14px;
             background: #f8fafc;
-            padding: 16px;
+            padding: 14px;
             max-height: 360px;
             overflow-y: auto;
             display: flex;
@@ -363,14 +378,15 @@
             margin-bottom: 12px;
         }
         .chat-msg {
-            max-width: 75%;
+            max-width: 82%;
             padding: 10px 14px;
             border-radius: 12px;
             font-size: 13px;
             line-height: 1.45;
+            word-break: break-word;
         }
-        .chat-msg.user { align-self: flex-end; background: #0284c7; color: #ffffff; }
-        .chat-msg.admin { align-self: flex-start; background: #ffffff; border: 1px solid #bae6fd; color: #0a2239; }
+        .chat-msg.user { align-self: flex-end; background: var(--sky-dark); color: #ffffff; }
+        .chat-msg.admin { align-self: flex-start; background: var(--surface); border: 1px solid #bae6fd; color: var(--navy); }
         .chat-meta { font-size: 10px; opacity: 0.8; margin-top: 4px; }
 
         .modal {
@@ -380,38 +396,74 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 16px;
             z-index: 1000;
         }
         .modal-content {
-            background: #ffffff;
+            background: var(--surface);
             border-radius: 18px;
-            padding: 26px;
+            padding: 24px;
             max-width: 500px;
-            width: 92%;
+            width: 100%;
             border-top: 4px solid #0ea5e9;
+            overflow-wrap: anywhere;
         }
         .payment-details { background: #f0f9ff; padding: 14px; border-radius: 10px; margin: 12px 0; font-size: 13px; }
-        .modal-buttons { display: flex; gap: 10px; margin-top: 16px; }
-        .confirm-btn { flex: 1; background: #0284c7; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-        .cancel-btn { flex: 1; background: #e2e8f0; color: #0a2239; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .confirm-btn { flex: 1; min-width: 120px; background: var(--sky-dark); color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .cancel-btn { flex: 1; min-width: 120px; background: #e2e8f0; color: var(--navy); border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 
         .footer {
-            background: #0a2239;
-            padding: 30px 32px 20px;
-            border-top: 3px solid #38bdf8;
-            margin-top: 36px;
+            background: var(--navy);
+            padding: 24px 20px 18px;
+            border-top: 3px solid var(--sky);
+            margin-top: 32px;
         }
-        .footer-container { width: 1376px; max-width: none; margin: 0 auto; }
-        .footer-text { font-size: 11px; color: #cbd5e1; line-height: 1.6; text-align: justify; }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-text { font-size: 11px; color: #cbd5e1; line-height: 1.6; }
         .footer-warning {
             background: rgba(56, 189, 248, 0.12);
-            border-left: 3px solid #38bdf8;
-            padding: 14px;
-            margin: 16px 0;
+            border-left: 3px solid var(--sky);
+            padding: 13px;
+            margin: 14px 0;
             font-size: 11px;
             color: #bae6fd;
         }
         .footer-bottom { text-align: center; font-size: 10px; color: #94a3b8; padding-top: 12px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
+
+        @media (max-width: 1024px) {
+            .shell {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+                padding: 16px;
+            }
+            .sidebar {
+                position: static;
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 10px;
+                scrollbar-width: thin;
+            }
+            .nav-btn {
+                width: auto;
+                margin-bottom: 0;
+                flex-shrink: 0;
+                padding: 8px 13px;
+                border-radius: 999px;
+            }
+            .grid-2 { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .header { padding: 10px 14px; }
+            .shell { padding: 12px; }
+            .card { padding: 15px; }
+            .welcome-banner { padding: 15px; }
+            .quick-actions, .quick-actions button { width: 100%; }
+            .chat-msg { max-width: 92%; }
+        }
     </style>
 </head>
 <body>
@@ -430,7 +482,6 @@
         let currentTab = 'overview';
         let supportPollTimer = null;
 
-        // Shared portal state (non-support items)
         const portalState = JSON.parse(localStorage.getItem('nf_portal_state_v1') || 'null') || {
             watchlistByUser: {},
             transfersByUser: {},
@@ -915,196 +966,194 @@
                     </div>
                 </header>
 
-                <div class="shell-scroll">
-                    <div class="shell">
-                        <aside class="sidebar">
-                            ${navItems.map(([id, label]) => `
-                                <button class="nav-btn ${currentTab === id ? 'active' : ''}" onclick="setTab('${id}')">${label}</button>
-                            `).join('')}
-                        </aside>
+                <div class="shell">
+                    <aside class="sidebar">
+                        ${navItems.map(([id, label]) => `
+                            <button class="nav-btn ${currentTab === id ? 'active' : ''}" onclick="setTab('${id}')">${label}</button>
+                        `).join('')}
+                    </aside>
 
-                        <main class="main-content">
-                            <div class="welcome-banner">
-                                <div>
-                                    <h1>Welcome back, ${escapeHtml(currentUser.username)}</h1>
-                                    <p>Account Type: <strong>${escapeHtml(currentUser.accountType || 'Standard')}</strong> • Risk Tolerance: <strong>${escapeHtml(currentUser.riskTolerance || 'Moderate')}</strong> • Objective: <strong>${escapeHtml(currentUser.investmentObjective || 'Balanced')}</strong></p>
+                    <main class="main-content">
+                        <div class="welcome-banner">
+                            <div>
+                                <h1>Welcome back, ${escapeHtml(currentUser.username)}</h1>
+                                <p>Account Type: <strong>${escapeHtml(currentUser.accountType || 'Standard')}</strong> • Risk Tolerance: <strong>${escapeHtml(currentUser.riskTolerance || 'Moderate')}</strong> • Objective: <strong>${escapeHtml(currentUser.investmentObjective || 'Balanced')}</strong></p>
+                            </div>
+                            <div class="quick-actions">
+                                <button class="btn-sky" onclick="setTab('transfer')">Deposit / Transfer</button>
+                                <button class="btn-outline" onclick="setTab('trade')">Trade</button>
+                                <button class="btn-outline" onclick="setTab('support')">Live Support</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card"><div class="stat-label">Total Account Balance</div><div class="stat-value">$${totalBalance.toLocaleString()}</div><div class="stat-sub">Cash + Holdings</div></div>
+                            <div class="stat-card"><div class="stat-label">Available Cash</div><div class="stat-value">$${cash.toLocaleString()}</div><div class="stat-sub">Eligible Funds</div></div>
+                            <div class="stat-card"><div class="stat-label">Investment Accounts</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Stocks, ETFs & Funds</div></div>
+                            <div class="stat-card"><div class="stat-label">Portfolio Value</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Current Valuation</div></div>
+                        </div>
+
+                        ${currentTab === 'overview' ? `
+                            <div class="grid-2">
+                                <div class="card">
+                                    <h3>🔔 Account Notifications</h3>
+                                    <div class="notice-item">Verification status: <strong>${escapeHtml(currentUser.verificationStatus || 'pending')}</strong>.</div>
+                                    <div class="notice-item">Crypto deposits (BTC / ETH) are enabled; wire transfers require customer service.</div>
+                                    <div class="notice-item">Live Support connects directly to your account specialist queue.</div>
                                 </div>
-                                <div class="quick-actions">
-                                    <button class="btn-sky" onclick="setTab('transfer')">Deposit / Transfer</button>
-                                    <button class="btn-outline" onclick="setTab('trade')">Trade</button>
-                                    <button class="btn-outline" onclick="setTab('support')">Live Support</button>
+                                <div class="card">
+                                    <h3>🕒 Recent Account Activity</h3>
+                                    <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows.slice(0, 8) || '<tr><td colspan="5">No recent activity</td></tr>'}</tbody></table></div>
                                 </div>
                             </div>
+                            <div class="card"><h3>📈 Quick Market Snapshot</h3><div class="stocks-grid">${stockCards}</div></div>
+                        ` : ''}
 
-                            <div class="stats-grid">
-                                <div class="stat-card"><div class="stat-label">Total Account Balance</div><div class="stat-value">$${totalBalance.toLocaleString()}</div><div class="stat-sub">Cash + Holdings</div></div>
-                                <div class="stat-card"><div class="stat-label">Available Cash</div><div class="stat-value">$${cash.toLocaleString()}</div><div class="stat-sub">Eligible Funds</div></div>
-                                <div class="stat-card"><div class="stat-label">Investment Accounts</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Stocks, ETFs & Funds</div></div>
-                                <div class="stat-card"><div class="stat-label">Portfolio Value</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Current Valuation</div></div>
+                        ${currentTab === 'investments' ? `
+                            <div class="card">
+                                <h3>📊 Holdings, ETFs & Mutual Funds</h3>
+                                <div class="table-wrapper"><table><thead><tr><th>Security</th><th>Shares</th><th>Avg</th><th>Current</th><th>Value</th><th>P&L</th><th></th></tr></thead><tbody>${holdingsRows || '<tr><td colspan="7">No open positions</td></tr>'}</tbody></table></div>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'performance' ? `
+                            <div class="card">
+                                <h3>📉 Portfolio Performance vs. Benchmarks</h3>
+                                <div class="table-wrapper"><table><thead><tr><th>Period</th><th>Portal Return</th><th>S&P 500 Index</th><th>Spread</th></tr></thead><tbody><tr><td>1M</td><td class="profit">+2.1%</td><td>+1.6%</td><td class="profit">+0.5%</td></tr><tr><td>3M</td><td class="profit">+5.4%</td><td>+4.8%</td><td class="profit">+0.6%</td></tr><tr><td>YTD</td><td class="profit">+12.9%</td><td>+14.2%</td><td class="loss">-1.3%</td></tr></tbody></table></div>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'allocation' ? `
+                            <div class="card">
+                                <h3>🥧 Asset Allocation</h3>
+                                <div class="alloc-bar">
+                                    <div class="alloc-seg-eq" style="width:${eqPct}%"></div>
+                                    <div class="alloc-seg-etf" style="width:${etfPct}%"></div>
+                                    <div class="alloc-seg-cash" style="width:${cashPct}%"></div>
+                                </div>
+                                <p style="font-size:13px;">Equities: <strong>${eqPct}%</strong> • ETFs & Funds: <strong>${etfPct}%</strong> • Cash Reserve: <strong>${cashPct}%</strong></p>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'transactions' ? `
+                            <div class="card">
+                                <h3>🧾 All Transactions (Trades, Deposits, Transfers & Withdrawals)</h3>
+                                <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Category</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows || '<tr><td colspan="5">No transactions</td></tr>'}</tbody></table></div>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'transfer' ? `
+                            <div class="card">
+                                <h3>₿ Deposit Eligible Funds (BTC / ETH)</h3>
+                                <p style="font-size:13px; color:#475569; margin-bottom:10px;">Wire transfers: <strong>Please contact customer service</strong> for assistance.</p>
+                                <div class="form-grid">
+                                    <select id="depositAsset"><option value="BTC">Bitcoin (BTC)</option><option value="ETH">Ethereum (ETH)</option></select>
+                                    <input type="number" id="depositAmount" placeholder="Amount (USD eq.)" min="10">
+                                    <input type="text" id="depositTxRef" placeholder="Tx Hash / Reference (optional)">
+                                    <button class="btn-sky" onclick="submitCryptoDeposit()">Log Deposit</button>
+                                </div>
+                                <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>ID</th><th>Asset</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${deposits.map(d => `<tr><td>${escapeHtml(d.id)}</td><td>${escapeHtml(d.asset)}</td><td>$${d.amount}</td><td class="${escapeHtml(d.status)}">${escapeHtml(String(d.status).toUpperCase())}</td><td>${escapeHtml(d.date)}</td></tr>`).join('') || '<tr><td colspan="5">No deposits logged</td></tr>'}</tbody></table></div>
                             </div>
 
-                            ${currentTab === 'overview' ? `
-                                <div class="grid-2">
-                                    <div class="card">
-                                        <h3>🔔 Account Notifications</h3>
-                                        <div class="notice-item">Verification status: <strong>${escapeHtml(currentUser.verificationStatus || 'pending')}</strong>.</div>
-                                        <div class="notice-item">Crypto deposits (BTC / ETH) are enabled; wire transfers require customer service.</div>
-                                        <div class="notice-item">Live Support connects directly to your account specialist queue.</div>
-                                    </div>
-                                    <div class="card">
-                                        <h3>🕒 Recent Account Activity</h3>
-                                        <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows.slice(0, 8) || '<tr><td colspan="5">No recent activity</td></tr>'}</tbody></table></div>
-                                    </div>
+                            <div class="card">
+                                <h3>🔁 Transfer Money</h3>
+                                <div class="form-grid">
+                                    <select id="xferFrom"><option value="Cash">Available Cash</option><option value="Portfolio">Investment Account</option></select>
+                                    <select id="xferTo"><option value="Portfolio">Investment Account</option><option value="Cash">Available Cash</option></select>
+                                    <input type="number" id="xferAmount" placeholder="Amount ($)" min="1">
+                                    <button class="btn-sky" onclick="submitTransfer()">Send Transfer</button>
                                 </div>
-                                <div class="card"><h3>📈 Quick Market Snapshot</h3><div class="stocks-grid">${stockCards}</div></div>
-                            ` : ''}
+                                ${transfers[0] ? renderInvoice(transfers[0]) : ''}
+                            </div>
 
-                            ${currentTab === 'investments' ? `
-                                <div class="card">
-                                    <h3>📊 Holdings, ETFs & Mutual Funds</h3>
-                                    <div class="table-wrapper"><table><thead><tr><th>Security</th><th>Shares</th><th>Avg</th><th>Current</th><th>Value</th><th>P&L</th><th></th></tr></thead><tbody>${holdingsRows || '<tr><td colspan="7">No open positions</td></tr>'}</tbody></table></div>
+                            <div class="card">
+                                <h3>💸 Request Withdrawal</h3>
+                                <div class="form-grid">
+                                    <input type="number" id="withdrawAmount" placeholder="Amount ($)" min="10">
+                                    <input type="text" id="bankName" placeholder="Bank Name">
+                                    <input type="text" id="accountNumber" placeholder="Account Number">
+                                    <input type="text" id="accountHolder" placeholder="Account Holder">
+                                    <input type="text" id="ifscCode" placeholder="Routing / SWIFT">
+                                    <button class="btn-sky" onclick="submitWithdrawal()">Submit Withdrawal</button>
                                 </div>
-                            ` : ''}
+                                <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>Amount</th><th>Bank</th><th>Account</th><th>Status</th><th>Date</th></tr></thead><tbody>${withdrawals.map(w => `<tr><td>$${w.amount}</td><td>${escapeHtml(w.bankName)}</td><td>${escapeHtml(w.accountNumber)}</td><td class="${escapeHtml(w.status)}">${escapeHtml(String(w.status).toUpperCase())}</td><td>${escapeHtml(w.date || '-')}</td></tr>`).join('') || '<tr><td colspan="5">No withdrawals</td></tr>'}</tbody></table></div>
+                            </div>
 
-                            ${currentTab === 'performance' ? `
-                                <div class="card">
-                                    <h3>📉 Portfolio Performance vs. Benchmarks</h3>
-                                    <div class="table-wrapper"><table><thead><tr><th>Period</th><th>Portal Return</th><th>S&P 500 Index</th><th>Spread</th></tr></thead><tbody><tr><td>1M</td><td class="profit">+2.1%</td><td>+1.6%</td><td class="profit">+0.5%</td></tr><tr><td>3M</td><td class="profit">+5.4%</td><td>+4.8%</td><td class="profit">+0.6%</td></tr><tr><td>YTD</td><td class="profit">+12.9%</td><td>+14.2%</td><td class="loss">-1.3%</td></tr></tbody></table></div>
+                            <div class="card">
+                                <h3>🏦 Linked External Accounts</h3>
+                                <div class="form-grid">
+                                    <select id="extProvider"><option value="Instant Account Link">Instant Account Link</option><option value="Micro-Deposit Verification">Micro-Deposit Verification</option></select>
+                                    <input type="text" id="extLabel" placeholder="Account Label (e.g., Checking)">
+                                    <button class="btn-sky" onclick="linkExternalAccount()">Link Account</button>
                                 </div>
-                            ` : ''}
+                                <p id="extLoadingStatus" style="font-size:12px; color:#0284c7; margin-top:8px;"></p>
+                                <div class="table-wrapper" style="margin-top:10px;"><table><thead><tr><th>ID</th><th>Method</th><th>Label</th><th>Status</th></tr></thead><tbody>${extAccounts.map(a => `<tr><td>${escapeHtml(a.id)}</td><td>${escapeHtml(a.provider)}</td><td>${escapeHtml(a.label)}</td><td class="${escapeHtml(a.status)}">${escapeHtml(String(a.status).toUpperCase())}</td></tr>`).join('') || '<tr><td colspan="4">No external accounts linked</td></tr>'}</tbody></table></div>
+                            </div>
+                        ` : ''}
 
-                            ${currentTab === 'allocation' ? `
-                                <div class="card">
-                                    <h3>🥧 Asset Allocation</h3>
-                                    <div class="alloc-bar">
-                                        <div class="alloc-seg-eq" style="width:${eqPct}%"></div>
-                                        <div class="alloc-seg-etf" style="width:${etfPct}%"></div>
-                                        <div class="alloc-seg-cash" style="width:${cashPct}%"></div>
-                                    </div>
-                                    <p style="font-size:13px;">Equities: <strong>${eqPct}%</strong> • ETFs & Funds: <strong>${etfPct}%</strong> • Cash Reserve: <strong>${cashPct}%</strong></p>
+                        ${currentTab === 'trade' ? `<div class="card"><h3>💹 Trade Stocks & ETFs</h3><div class="stocks-grid">${stockCards}</div></div>` : ''}
+
+                        ${currentTab === 'watchlist' ? `
+                            <div class="card">
+                                <h3>👀 Watchlist</h3>
+                                <div class="form-grid" style="max-width:460px;">
+                                    <input type="text" id="watchInput" placeholder="Add ticker (e.g., NVDA, VOO)">
+                                    <button class="btn-sky" onclick="addWatchlistTicker()">Add Ticker</button>
                                 </div>
-                            ` : ''}
-
-                            ${currentTab === 'transactions' ? `
-                                <div class="card">
-                                    <h3>🧾 All Transactions (Trades, Deposits, Transfers & Withdrawals)</h3>
-                                    <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Category</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows || '<tr><td colspan="5">No transactions</td></tr>'}</tbody></table></div>
+                                <div class="watchlist-list">
+                                    ${watchlist.map(t => `
+                                        <div class="watchlist-item">
+                                            <div><strong>${escapeHtml(t)}</strong><div style="font-size:11px; color:#475569;">Tracked Symbol</div></div>
+                                            <button class="remove-chip" onclick="removeWatchlistTicker('${escapeHtml(t)}')">Remove</button>
+                                        </div>
+                                    `).join('')}
                                 </div>
-                            ` : ''}
+                            </div>
+                        ` : ''}
 
-                            ${currentTab === 'transfer' ? `
-                                <div class="card">
-                                    <h3>₿ Deposit Eligible Funds (BTC / ETH)</h3>
-                                    <p style="font-size:13px; color:#475569; margin-bottom:10px;">Wire transfers: <strong>Please contact customer service</strong> for assistance.</p>
-                                    <div class="form-grid">
-                                        <select id="depositAsset"><option value="BTC">Bitcoin (BTC)</option><option value="ETH">Ethereum (ETH)</option></select>
-                                        <input type="number" id="depositAmount" placeholder="Amount (USD eq.)" min="10">
-                                        <input type="text" id="depositTxRef" placeholder="Tx Hash / Reference (optional)">
-                                        <button class="btn-sky" onclick="submitCryptoDeposit()">Log Deposit</button>
-                                    </div>
-                                    <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>ID</th><th>Asset</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${deposits.map(d => `<tr><td>${escapeHtml(d.id)}</td><td>${escapeHtml(d.asset)}</td><td>$${d.amount}</td><td class="${escapeHtml(d.status)}">${escapeHtml(String(d.status).toUpperCase())}</td><td>${escapeHtml(d.date)}</td></tr>`).join('') || '<tr><td colspan="5">No deposits logged</td></tr>'}</tbody></table></div>
+                        ${currentTab === 'documents' ? `
+                            <div class="card">
+                                <h3>📄 Statements, Tax Docs & Reports</h3>
+                                <div class="table-wrapper"><table><thead><tr><th>Document</th><th>Period</th><th>Format</th><th>Action</th></tr></thead><tbody>
+                                    <tr><td>Monthly Account Statement</td><td>Nov 2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Statement download started')">Download</button></td></tr>
+                                    <tr><td>Investment & Trade Confirmations</td><td>Q4 2026</td><td>CSV</td><td><button class="btn-outline" onclick="alert('Report export started')">Export</button></td></tr>
+                                    <tr><td>Tax Summary Report</td><td>2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Tax summary download started')">Download</button></td></tr>
+                                </tbody></table></div>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'settings' ? `
+                            <div class="card">
+                                <h3>⚙️ Account Settings & Research Preferences</h3>
+                                <p style="font-size:13px;">Dividend Preference: <strong>${escapeHtml(currentUser.dividendPref || 'reinvest')}</strong> • Horizon: <strong>${escapeHtml(currentUser.timeHorizon || 'medium')}</strong> • Language: <strong>${escapeHtml(currentUser.language || 'en')}</strong></p>
+                            </div>
+                        ` : ''}
+
+                        ${currentTab === 'security' ? `
+                            <div class="card">
+                                <h3>🛡️ Profile & Security</h3>
+                                <p style="font-size:13px; margin-bottom:12px;">Two-Factor Authentication: <strong>${portalState.twoFactorEnabled ? 'Enabled' : 'Off'}</strong> • Alerts: <strong>${escapeHtml(currentUser.commPref || 'email')}</strong></p>
+                                <div class="form-grid" style="max-width:560px;">
+                                    <input type="text" id="tcName" placeholder="Trusted Contact Name">
+                                    <input type="text" id="tcRel" placeholder="Relationship">
+                                    <button class="btn-sky" onclick="addTrustedContact()">Add Trusted Contact</button>
                                 </div>
+                                <ul style="margin:12px 0 0 18px; font-size:13px;">${trustedContacts.map(c => `<li>${escapeHtml(c.name)} (${escapeHtml(c.relation)})</li>`).join('') || '<li>No trusted contacts added</li>'}</ul>
+                            </div>
+                        ` : ''}
 
-                                <div class="card">
-                                    <h3>🔁 Transfer Money</h3>
-                                    <div class="form-grid">
-                                        <select id="xferFrom"><option value="Cash">Available Cash</option><option value="Portfolio">Investment Account</option></select>
-                                        <select id="xferTo"><option value="Portfolio">Investment Account</option><option value="Cash">Available Cash</option></select>
-                                        <input type="number" id="xferAmount" placeholder="Amount ($)" min="1">
-                                        <button class="btn-sky" onclick="submitTransfer()">Send Transfer</button>
-                                    </div>
-                                    ${transfers[0] ? renderInvoice(transfers[0]) : ''}
+                        ${currentTab === 'support' ? `
+                            <div class="card">
+                                <h3>🎧 Live Support</h3>
+                                <p style="font-size:13px; color:#475569; margin-bottom:12px;">Messages are routed under your account ID (<strong>${escapeHtml(getUserKey())}</strong>) so support replies stay isolated to your thread.</p>
+                                <div id="supportChatBox" class="chat-box"></div>
+                                <div style="display:flex; gap:10px;">
+                                    <input type="text" id="supportInput" placeholder="Type your message to support..." onkeydown="if(event.key==='Enter') sendSupportMessage()">
+                                    <button class="btn-sky" onclick="sendSupportMessage()">Send</button>
                                 </div>
-
-                                <div class="card">
-                                    <h3>💸 Request Withdrawal</h3>
-                                    <div class="form-grid">
-                                        <input type="number" id="withdrawAmount" placeholder="Amount ($)" min="10">
-                                        <input type="text" id="bankName" placeholder="Bank Name">
-                                        <input type="text" id="accountNumber" placeholder="Account Number">
-                                        <input type="text" id="accountHolder" placeholder="Account Holder">
-                                        <input type="text" id="ifscCode" placeholder="Routing / SWIFT">
-                                        <button class="btn-sky" onclick="submitWithdrawal()">Submit Withdrawal</button>
-                                    </div>
-                                    <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>Amount</th><th>Bank</th><th>Account</th><th>Status</th><th>Date</th></tr></thead><tbody>${withdrawals.map(w => `<tr><td>$${w.amount}</td><td>${escapeHtml(w.bankName)}</td><td>${escapeHtml(w.accountNumber)}</td><td class="${escapeHtml(w.status)}">${escapeHtml(String(w.status).toUpperCase())}</td><td>${escapeHtml(w.date || '-')}</td></tr>`).join('') || '<tr><td colspan="5">No withdrawals</td></tr>'}</tbody></table></div>
-                                </div>
-
-                                <div class="card">
-                                    <h3>🏦 Linked External Accounts</h3>
-                                    <div class="form-grid">
-                                        <select id="extProvider"><option value="Instant Account Link">Instant Account Link</option><option value="Micro-Deposit Verification">Micro-Deposit Verification</option></select>
-                                        <input type="text" id="extLabel" placeholder="Account Label (e.g., Checking)">
-                                        <button class="btn-sky" onclick="linkExternalAccount()">Link Account</button>
-                                    </div>
-                                    <p id="extLoadingStatus" style="font-size:12px; color:#0284c7; margin-top:8px;"></p>
-                                    <div class="table-wrapper" style="margin-top:10px;"><table><thead><tr><th>ID</th><th>Method</th><th>Label</th><th>Status</th></tr></thead><tbody>${extAccounts.map(a => `<tr><td>${escapeHtml(a.id)}</td><td>${escapeHtml(a.provider)}</td><td>${escapeHtml(a.label)}</td><td class="${escapeHtml(a.status)}">${escapeHtml(String(a.status).toUpperCase())}</td></tr>`).join('') || '<tr><td colspan="4">No external accounts linked</td></tr>'}</tbody></table></div>
-                                </div>
-                            ` : ''}
-
-                            ${currentTab === 'trade' ? `<div class="card"><h3>💹 Trade Stocks & ETFs</h3><div class="stocks-grid">${stockCards}</div></div>` : ''}
-
-                            ${currentTab === 'watchlist' ? `
-                                <div class="card">
-                                    <h3>👀 Watchlist</h3>
-                                    <div class="form-grid" style="max-width:460px;">
-                                        <input type="text" id="watchInput" placeholder="Add ticker (e.g., NVDA, VOO)">
-                                        <button class="btn-sky" onclick="addWatchlistTicker()">Add Ticker</button>
-                                    </div>
-                                    <div class="watchlist-list">
-                                        ${watchlist.map(t => `
-                                            <div class="watchlist-item">
-                                                <div><strong>${escapeHtml(t)}</strong><div style="font-size:11px; color:#475569;">Tracked Symbol</div></div>
-                                                <button class="remove-chip" onclick="removeWatchlistTicker('${escapeHtml(t)}')">Remove</button>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-
-                            ${currentTab === 'documents' ? `
-                                <div class="card">
-                                    <h3>📄 Statements, Tax Docs & Reports</h3>
-                                    <div class="table-wrapper"><table><thead><tr><th>Document</th><th>Period</th><th>Format</th><th>Action</th></tr></thead><tbody>
-                                        <tr><td>Monthly Account Statement</td><td>Nov 2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Statement download started')">Download</button></td></tr>
-                                        <tr><td>Investment & Trade Confirmations</td><td>Q4 2026</td><td>CSV</td><td><button class="btn-outline" onclick="alert('Report export started')">Export</button></td></tr>
-                                        <tr><td>Tax Summary Report</td><td>2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Tax summary download started')">Download</button></td></tr>
-                                    </tbody></table></div>
-                                </div>
-                            ` : ''}
-
-                            ${currentTab === 'settings' ? `
-                                <div class="card">
-                                    <h3>⚙️ Account Settings & Research Preferences</h3>
-                                    <p style="font-size:13px;">Dividend Preference: <strong>${escapeHtml(currentUser.dividendPref || 'reinvest')}</strong> • Horizon: <strong>${escapeHtml(currentUser.timeHorizon || 'medium')}</strong> • Language: <strong>${escapeHtml(currentUser.language || 'en')}</strong></p>
-                                </div>
-                            ` : ''}
-
-                            ${currentTab === 'security' ? `
-                                <div class="card">
-                                    <h3>🛡️ Profile & Security</h3>
-                                    <p style="font-size:13px; margin-bottom:12px;">Two-Factor Authentication: <strong>${portalState.twoFactorEnabled ? 'Enabled' : 'Off'}</strong> • Alerts: <strong>${escapeHtml(currentUser.commPref || 'email')}</strong></p>
-                                    <div class="form-grid" style="max-width:560px;">
-                                        <input type="text" id="tcName" placeholder="Trusted Contact Name">
-                                        <input type="text" id="tcRel" placeholder="Relationship">
-                                        <button class="btn-sky" onclick="addTrustedContact()">Add Trusted Contact</button>
-                                    </div>
-                                    <ul style="margin:12px 0 0 18px; font-size:13px;">${trustedContacts.map(c => `<li>${escapeHtml(c.name)} (${escapeHtml(c.relation)})</li>`).join('') || '<li>No trusted contacts added</li>'}</ul>
-                                </div>
-                            ` : ''}
-
-                            ${currentTab === 'support' ? `
-                                <div class="card">
-                                    <h3>🎧 Live Support</h3>
-                                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">Messages are routed under your account ID (<strong>${escapeHtml(getUserKey())}</strong>) so support replies stay isolated to your thread.</p>
-                                    <div id="supportChatBox" class="chat-box"></div>
-                                    <div style="display:flex; gap:10px;">
-                                        <input type="text" id="supportInput" placeholder="Type your message to support..." onkeydown="if(event.key==='Enter') sendSupportMessage()">
-                                        <button class="btn-sky" onclick="sendSupportMessage()">Send</button>
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </main>
-                    </div>
+                            </div>
+                        ` : ''}
+                    </main>
                 </div>
 
                 <footer class="footer">

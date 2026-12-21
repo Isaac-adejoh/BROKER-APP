@@ -1,944 +1,1053 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Admin Panel - Northfield Investment Services</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+ <title>Admin Panel - Northfield Investment Services</title>
+ <style>
+ * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f6fc;
-            min-height: 100vh;
-            color: #0a2239;
-        }
+ :root {
+ --navy: #0a2239;
+ --sky: #38bdf8;
+ --sky-dark: #0284c7;
+ --bg: #f0f6fc;
+ --surface: #ffffff;
+ --border: #dbeafe;
+ --text: #0a2239;
+ --muted: #475569;
+ }
 
-        .header {
-            background: #0a2239;
-            padding: 15px 40px;
-            border-bottom: 3px solid #38bdf8;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+ body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background: var(--bg);
+ min-height: 100vh;
+ color: var(--text);
+ }
 
-        .header-container {
-            width: 1320px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
+ .header {
+ background: var(--navy);
+ padding: 12px 20px;
+ border-bottom: 3px solid var(--sky);
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
 
-        .logo-area { display: flex; align-items: center; gap: 15px; }
-        .logo {
-            width: 50px; height: 50px;
-            background: linear-gradient(135deg, #38bdf8, #0284c7);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-        }
-        .logo svg { width: 30px; height: 30px; }
-        .logo-text .northfield { font-size: 22px; font-weight: 800; color: #7dd3fc; line-height: 1; letter-spacing: 2px; }
-        .logo-text .investment { font-size: 10px; color: #bae6fd; letter-spacing: 2px; margin-top: 3px; }
+ .header-container {
+ max-width: 1400px;
+ margin: 0 auto;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+ }
 
-        .admin-badge {
-            background: rgba(56, 189, 248, 0.16);
-            border: 1px solid rgba(125, 211, 252, 0.35);
-            padding: 8px 18px; border-radius: 40px; color: #e0f2fe; font-weight: 700; font-size: 13px; white-space: nowrap;
-        }
-        .logout-btn {
-            background: transparent; border: 1px solid #f87171; color: #fca5a5;
-            padding: 6px 15px; border-radius: 20px; cursor: pointer; font-size: 12px;
-        }
-        .logout-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+ .logo-area { display: flex; align-items: center; gap: 12px; min-width: 0; }
+ .logo {
+ width: 44px; height: 44px; flex-shrink: 0;
+ background: linear-gradient(135deg, #38bdf8, #0284c7);
+ border-radius: 50%; display: flex; align-items: center; justify-content: center;
+ }
+ .logo svg { width: 26px; height: 26px; }
+ .logo-text .northfield { font-size: clamp(16px, 2.2vw, 21px); font-weight: 800; color: #7dd3fc; line-height: 1.05; letter-spacing: 1.5px; }
+ .logo-text .investment { font-size: 10px; color: #bae6fd; letter-spacing: 1.5px; margin-top: 2px; }
 
-        .main-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .main-content { width: 1440px; margin: 0 auto; padding: 28px 40px; }
+ .header-actions {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
+ }
 
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(6, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px;
-        }
-        .stat-card {
-            background: #fff; border-radius: 16px; padding: 16px;
-            border: 1px solid #bae6fd; border-left: 4px solid #0ea5e9;
-            box-shadow: 0 4px 16px rgba(10, 34, 57, 0.04);
-        }
-        .stat-label { font-size: 12px; color: #475569; font-weight: 600; margin-bottom: 6px; }
-        .stat-value { font-size: 22px; font-weight: 800; color: #0a2239; }
+ .admin-badge {
+ background: rgba(56, 189, 248, 0.16);
+ border: 1px solid rgba(125, 211, 252, 0.35);
+ padding: 6px 14px; border-radius: 40px; color: #e0f2fe; font-weight: 700; font-size: 12px; white-space: nowrap;
+ }
+ .header-btn {
+ background: rgba(56, 189, 248, 0.14); border: 1px solid #7dd3fc; color: #e0f2fe;
+ padding: 6px 13px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600;
+ }
+ .header-btn:hover { background: #0284c7; color: #fff; }
+ .logout-btn {
+ background: transparent; border: 1px solid #f87171; color: #fca5a5;
+ padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600;
+ }
+ .logout-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
 
-        .tabs {
-            display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap;
-            border-bottom: 2px solid #dbeafe; padding-bottom: 10px;
-        }
-        .tab {
-            background: #fff; border: 1px solid #bae6fd; padding: 8px 15px; border-radius: 30px;
-            cursor: pointer; color: #0369a1; font-weight: 600; font-size: 12px;
-        }
-        .tab.active { background: #0a2239; color: #7dd3fc; border-color: #0a2239; }
-        .tab:hover:not(.active) { background: #e0f2fe; }
+ .main-content {
+ max-width: 1400px;
+ width: 100%;
+ margin: 0 auto;
+ padding: 20px;
+ flex: 1;
+ }
 
-        .card {
-            background: #fff; border-radius: 18px; padding: 22px; margin-bottom: 20px;
-            border: 1px solid #dbeafe; box-shadow: 0 5px 20px rgba(10, 34, 57, 0.05);
-        }
-        .card h3 {
-            color: #0a2239; font-size: 18px; margin-bottom: 16px;
-            padding-bottom: 8px; border-bottom: 2px solid #38bdf8; display: inline-block;
-        }
+ .stats-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+ gap: 12px;
+ margin-bottom: 18px;
+ }
+ .stat-card {
+ background: var(--surface); border-radius: 14px; padding: 14px 16px;
+ border: 1px solid #bae6fd; border-left: 4px solid #0ea5e9;
+ box-shadow: 0 4px 14px rgba(10, 34, 57, 0.04);
+ }
+ .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+ .stat-value { font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; color: var(--navy); }
 
-        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(320px, 1fr)); gap: 18px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 14px; }
+ .tabs {
+ display: flex; gap: 8px; margin-bottom: 18px;
+ overflow-x: auto; -webkit-overflow-scrolling: touch;
+ border-bottom: 2px solid var(--border); padding-bottom: 10px;
+ scrollbar-width: thin;
+ }
+ .tab {
+ background: var(--surface); border: 1px solid #bae6fd; padding: 8px 14px; border-radius: 30px;
+ cursor: pointer; color: #0369a1; font-weight: 600; font-size: 12px; white-space: nowrap; flex-shrink: 0;
+ }
+ .tab.active { background: var(--navy); color: #7dd3fc; border-color: var(--navy); }
+ .tab:hover:not(.active) { background: #e0f2fe; }
 
-        .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-        th { background: #f0f9ff; color: #0a2239; font-weight: 700; position: sticky; top: 0; }
-        tr:hover { background: #f8fafc; }
+ .card {
+ background: var(--surface); border-radius: 16px; padding: 18px; margin-bottom: 18px;
+ border: 1px solid var(--border); box-shadow: 0 5px 18px rgba(10, 34, 57, 0.05);
+ }
+ .card h3 {
+ color: var(--navy); font-size: 17px; margin-bottom: 14px;
+ padding-bottom: 7px; border-bottom: 2px solid var(--sky); display: inline-block;
+ }
 
-        .device-list { display: flex; flex-wrap: wrap; gap: 6px; }
-        .device-tag {
-            background: #e0f2fe; padding: 4px 9px; border-radius: 20px; font-size: 11px;
-            color: #0369a1; font-family: monospace; display: flex; align-items: center; gap: 6px;
-        }
-        .device-tag button { background: #dc2626; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; }
+ .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+ .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
-        .status-active, .status-succeeded, .status-approved, .status-verified, .status-resolved, .status-completed {
-            background: #e0f2fe; color: #0369a1; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
-        }
-        .status-disabled, .status-failed, .status-rejected, .status-alert {
-            background: #fee2e2; color: #b91c1c; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
-        }
-        .status-pending, .status-review_required, .status-open {
-            background: #fef3c7; color: #b45309; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
-        }
+ .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+ table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 640px; }
+ th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+ th { background: #f0f9ff; color: var(--navy); font-weight: 700; position: sticky; top: 0; }
+ tr:hover { background: #f8fafc; }
 
-        .btn-sm { padding: 6px 11px; border-radius: 7px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; margin: 2px; }
-        .btn-primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
-        .btn-danger { background: #dc2626; color: #fff; }
-        .btn-warning { background: #d97706; color: #fff; }
-        .btn-outline { background: #f0f9ff; border: 1px solid #7dd3fc; color: #0369a1; }
-        .action-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+ .device-list { display: flex; flex-wrap: wrap; gap: 6px; }
+ .device-tag {
+ background: #e0f2fe; padding: 4px 9px; border-radius: 20px; font-size: 11px;
+ color: #0369a1; font-family: monospace; display: inline-flex; align-items: center; gap: 6px;
+ }
+ .device-tag button { background: #dc2626; color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; cursor: pointer; }
 
-        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
-        .form-group { margin-bottom: 10px; }
-        .form-group label { display: block; font-size: 12px; font-weight: 600; color: #334e68; margin-bottom: 4px; }
-        input, select, textarea {
-            width: 100%; padding: 9px 11px; background: #f8fafc; border: 1px solid #cbd5e1;
-            border-radius: 8px; color: #0a2239; font-size: 12px; font-family: inherit;
-        }
+ .status-active, .status-succeeded, .status-approved, .status-verified, .status-resolved, .status-completed {
+ background: #e0f2fe; color: #0369a1; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
+ }
+ .status-disabled, .status-failed, .status-rejected, .status-alert {
+ background: #fee2e2; color: #b91c1c; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
+ }
+ .status-pending, .status-review_required, .status-open {
+ background: #fef3c7; color: #b45309; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block;
+ }
 
-        .stocks-grid { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 14px; }
-        .stock-card { background: #f8fafc; border-radius: 14px; padding: 16px; border: 1px solid #bae6fd; }
-        .stock-price { font-size: 22px; font-weight: 800; color: #0284c7; margin: 6px 0; }
-        .profit { color: #0284c7; font-weight: 700; }
-        .loss { color: #dc2626; font-weight: 700; }
+ .btn-sm { padding: 7px 12px; border-radius: 8px; border: none; cursor: pointer; font-size: 12px; font-weight: 700; margin: 2px; min-height: 34px; }
+ .btn-primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+ .btn-danger { background: #dc2626; color: #fff; }
+ .btn-warning { background: #d97706; color: #fff; }
+ .btn-outline { background: #f0f9ff; border: 1px solid #7dd3fc; color: #0369a1; }
+ .action-buttons { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 
-        .support-layout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; }
-        .thread-list { border: 1px solid #bae6fd; border-radius: 12px; background: #f8fafc; padding: 8px; max-height: 440px; overflow-y: auto; }
-        .thread-item { width: 100%; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; cursor: pointer; }
-        .thread-item.active { border-color: #0284c7; background: #e0f2fe; }
-        .chat-box { border: 1px solid #bae6fd; border-radius: 12px; background: #f8fafc; padding: 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-        .msg { max-width: 75%; padding: 9px 12px; border-radius: 12px; font-size: 13px; }
-        .msg.user { align-self: flex-start; background: #fff; border: 1px solid #bae6fd; }
-        .msg.admin { align-self: flex-end; background: #0284c7; color: #fff; }
+ .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; align-items: end; }
+ .form-group { margin-bottom: 11px; }
+ .form-group label { display: block; font-size: 12px; font-weight: 600; color: #334e68; margin-bottom: 4px; }
+ input, select, textarea {
+ width: 100%; padding: 9px 11px; background: #f8fafc; border: 1px solid #cbd5e1;
+ border-radius: 8px; color: var(--navy); font-size: 13px; font-family: inherit;
+ }
 
-        .footer { background: #0a2239; padding: 26px 40px 18px; border-top: 3px solid #38bdf8; margin-top: 36px; }
-        .footer-container { width: 1320px; margin: 0 auto; }
-        .footer-text { font-size: 11px; color: #cbd5e1; line-height: 1.6; }
-        .footer-warning { background: rgba(56, 189, 248, 0.12); border-left: 3px solid #38bdf8; padding: 12px; margin: 12px 0; font-size: 11px; color: #bae6fd; }
-        .footer-bottom { text-align: center; font-size: 10px; color: #94a3b8; padding-top: 10px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
-    </style>
+ .feedback-msg {
+ margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+ }
+ .feedback-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+ .feedback-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+ .stocks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+ .stock-card { background: #f8fafc; border-radius: 14px; padding: 16px; border: 1px solid #bae6fd; }
+ .stock-price { font-size: 22px; font-weight: 800; color: var(--sky-dark); margin: 6px 0; }
+ .profit { color: var(--sky-dark); font-weight: 700; }
+ .loss { color: #dc2626; font-weight: 700; }
+
+ .support-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; }
+ .thread-list { border: 1px solid #bae6fd; border-radius: 12px; background: #f8fafc; padding: 8px; max-height: 440px; overflow-y: auto; }
+ .thread-item { width: 100%; text-align: left; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; cursor: pointer; }
+ .thread-item.active { border-color: var(--sky-dark); background: #e0f2fe; }
+ .chat-box { border: 1px solid #bae6fd; border-radius: 12px; background: #f8fafc; padding: 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+ .msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 13px; word-break: break-word; }
+ .msg.user { align-self: flex-start; background: #fff; border: 1px solid #bae6fd; }
+ .msg.admin { align-self: flex-end; background: var(--sky-dark); color: #fff; }
+
+ .withdrawal-row {
+ padding: 12px; border: 1px solid #bae6fd; border-radius: 10px; margin-bottom: 10px;
+ display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+ }
+
+ .footer { background: var(--navy); padding: 22px 20px 16px; border-top: 3px solid var(--sky); margin-top: 32px; }
+ .footer-container { max-width: 1400px; margin: 0 auto; }
+ .footer-text { font-size: 11px; color: #cbd5e1; line-height: 1.6; }
+ .footer-warning { background: rgba(56, 189, 248, 0.12); border-left: 3px solid var(--sky); padding: 11px; margin: 10px 0; font-size: 11px; color: #bae6fd; }
+ .footer-bottom { text-align: center; font-size: 10px; color: #94a3b8; padding-top: 10px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
+
+ @media (max-width: 1024px) {
+ .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .support-layout { grid-template-columns: 240px minmax(0, 1fr); }
+ }
+
+ @media (max-width: 768px) {
+ .main-content { padding: 14px; }
+ .grid-2, .grid-3, .support-layout { grid-template-columns: 1fr; }
+ .thread-list { max-height: 180px; }
+ .chat-box { height: 260px; }
+ .msg { max-width: 92%; }
+ }
+ </style>
 </head>
 <body>
-    <div id="app" style="min-height: 100vh; display: flex; flex-direction: column;">Loading...</div>
-
-    <script>
-        const token = localStorage.getItem('token');
-        if (!token) window.location.href = '/login.html';
-
-        let currentAdmin = null;
-        let users = [];
-        let stocks = [];
-        let withdrawals = [];
-        let userSessions = [];
-        let portalStates = [];
-        let paymentSettings = { crypto: {}, bank: {} };
-        let currentTab = 'users';
-        let selectedSupportUserKey = null;
-        let pollTimer = null;
-
-        function escAttr(val) {
-            return String(val ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        const adminState = JSON.parse(localStorage.getItem('nf_admin_state_v1') || 'null') || {
-            plans: [
-                { id: 'PLN-1', name: 'Hedged Equity Income', minAmount: 5000, targetReturn: '9.5%', status: 'active' },
-                { id: 'PLN-2', name: 'Balanced Growth Portfolio', minAmount: 2500, targetReturn: '11.2%', status: 'active' }
-            ],
-            investments: [
-                { id: 'INV-101', user: 'demo', plan: 'Hedged Equity Income', amount: 15000, status: 'active', pnl: '+8.4%' },
-                { id: 'INV-102', user: 'demo', plan: 'Balanced Growth Portfolio', amount: 5000, status: 'pending', pnl: '0.0%' }
-            ],
-            traffic: {
-                totalVisitors: 18420, onlineNow: 34, daily: 612, weekly: 4190, monthly: 18420,
-                pageViews: 64910, uniqueVisitors: 13840, loginOpened: 4920, regVisited: 2150,
-                regCompleted: 1180, regAbandoned: 970, avgTime: '4m 18s',
-                sources: [['Direct Links', '42%'], ['Google Search', '31%'], ['Facebook / Social', '15%'], ['Referrals', '12%']],
-                locations: [['United States', '54%'], ['United Kingdom', '14%'], ['Nigeria', '11%'], ['Canada', '9%']],
-                devices: [['iPhone (iOS)', '38%'], ['Android', '27%'], ['Windows', '22%'], ['Mac', '13%']],
-                topPages: ['/login.html', '/dashboard.html', '/admin.html']
-            },
-            staff: [
-                { id: 'STF-1', name: 'Lead Admin', username: 'admin', role: 'super_admin', financeAccess: true, requireOwnerApproval: true, status: 'active' }
-            ],
-            loginApprovals: [
-                { id: 'REQ-1', staffUsername: 'ops_analyst', device: 'Windows Chrome', ip: '102.89.44.12', status: 'pending' }
-            ],
-            securityLogs: [
-                { time: '2026-12-21 02:10', actor: 'admin', event: 'Admin panel loaded', ip: 'Session IP', severity: 'normal' }
-            ],
-            tickets: [
-                { id: 'TKT-1', user: 'demo', subject: 'Wire transfer assistance', status: 'open', complaint: false },
-                { id: 'TKT-2', user: 'demo', subject: 'Statement export inquiry', status: 'resolved', complaint: true }
-            ],
-            notificationsSent: []
-        };
-
-        function saveAdminState() {
-            localStorage.setItem('nf_admin_state_v1', JSON.stringify(adminState));
-        }
-
-        function getPortalState() {
-            return JSON.parse(localStorage.getItem('nf_portal_state_v1') || 'null') || {
-                watchlistByUser: {}, transfersByUser: {}, depositsByUser: {},
-                externalAccountsByUser: {}, trustedContactsByUser: {}, supportThreadsByUser: {}, twoFactorEnabled: true
-            };
-        }
-
-        function savePortalState(state) {
-            localStorage.setItem('nf_portal_state_v1', JSON.stringify(state));
-        }
-
-        function getKycOverrides() {
-            return JSON.parse(localStorage.getItem('nf_admin_kyc_overrides_v1') || '{}');
-        }
-
-        function logActivity(event) {
-            adminState.securityLogs.unshift({
-                time: new Date().toLocaleString(),
-                actor: currentAdmin?.username || 'admin',
-                event,
-                ip: 'Session IP',
-                severity: 'normal'
-            });
-            saveAdminState();
-        }
-
-        async function apiCall(endpoint, options = {}) {
-            const res = await fetch(endpoint, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token
-                },
-                ...options
-            });
-            const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-            if (!res.ok) {
-                return { error: data.error || `Request failed (${res.status})`, status: res.status };
-            }
-            return data;
-        }
-
-        function renderErrorState(message) {
-            stopAdminPolling();
-            document.getElementById('app').innerHTML = `
-                <div style="max-width:640px;margin:60px auto;background:#fff;border:1px solid #fecaca;border-radius:16px;padding:28px;">
-                    <h2 style="color:#b91c1c;margin-bottom:10px;">Admin Panel Load Error</h2>
-                    <p style="color:#334155;margin-bottom:18px;">${escAttr(message)}</p>
-                    <button class="btn-sm btn-primary" onclick="loadData()">Retry</button>
-                    <button class="btn-sm btn-outline" onclick="logout()">Re-login</button>
-                </div>
-            `;
-        }
-
-        function applyServerSnapshots(localState, statesRes, threadsRes) {
-            let changed = false;
-            if (threadsRes && threadsRes.threads && typeof threadsRes.threads === 'object') {
-                if (JSON.stringify(threadsRes.threads) !== JSON.stringify(localState.supportThreadsByUser || {})) {
-                    localState.supportThreadsByUser = threadsRes.threads;
-                    changed = true;
-                }
-            }
-            if (Array.isArray(statesRes)) {
-                portalStates = statesRes;
-                for (const ps of portalStates) {
-                    const uid = String(ps.userId);
-                    if (Array.isArray(ps.transfers) && JSON.stringify(ps.transfers) !== JSON.stringify(localState.transfersByUser[uid] || [])) {
-                        localState.transfersByUser[uid] = ps.transfers;
-                        changed = true;
-                    }
-                    if (Array.isArray(ps.externalAccounts) && JSON.stringify(ps.externalAccounts) !== JSON.stringify(localState.externalAccountsByUser[uid] || [])) {
-                        localState.externalAccountsByUser[uid] = ps.externalAccounts;
-                        changed = true;
-                    }
-                    if (Array.isArray(ps.deposits) && JSON.stringify(ps.deposits) !== JSON.stringify(localState.depositsByUser[uid] || [])) {
-                        localState.depositsByUser[uid] = ps.deposits;
-                        changed = true;
-                    }
-                }
-            }
-            return changed;
-        }
-
-        async function pollAdminUpdates() {
-            if (document.hidden || !token || !currentAdmin) return;
-            try {
-                const [threadsRes, statesRes, withdrawalsRes] = await Promise.all([
-                    apiCall('/api/admin/support/threads'),
-                    apiCall('/api/admin/portal-states'),
-                    apiCall('/api/admin/withdrawals')
-                ]);
-                const localState = getPortalState();
-                const changed = applyServerSnapshots(localState, statesRes, threadsRes);
-                if (Array.isArray(withdrawalsRes)) withdrawals = withdrawalsRes;
-
-                if (changed) {
-                    savePortalState(localState);
-                    const draft = document.getElementById('adminSupportInput')?.value || '';
-                    render();
-                    const nextInput = document.getElementById('adminSupportInput');
-                    if (nextInput && draft) nextInput.value = draft;
-                }
-            } catch (_) {}
-        }
-
-        function startAdminPolling() {
-            stopAdminPolling();
-            pollTimer = setInterval(pollAdminUpdates, 4000);
-        }
-
-        function stopAdminPolling() {
-            if (pollTimer) {
-                clearInterval(pollTimer);
-                pollTimer = null;
-            }
-        }
-
-        async function loadData() {
-            try {
-                const admin = await apiCall('/api/me');
-                if (admin.status === 401 || admin.status === 403 || admin.role !== 'admin') {
-                    stopAdminPolling();
-                    localStorage.removeItem('token');
-                    window.location.href = '/login.html';
-                    return;
-                }
-                currentAdmin = admin;
-
-                const [usersRes, stocksRes, withdrawalsRes, paymentsRes, sessionsRes, statesRes, threadsRes] = await Promise.all([
-                    apiCall('/api/admin/users'),
-                    apiCall('/api/stocks'),
-                    apiCall('/api/admin/withdrawals'),
-                    apiCall('/api/admin/payment-settings'),
-                    apiCall('/api/admin/sessions'),
-                    apiCall('/api/admin/portal-states'),
-                    apiCall('/api/admin/support/threads')
-                ]);
-
-                users = Array.isArray(usersRes) ? usersRes : [];
-                stocks = Array.isArray(stocksRes) ? stocksRes : [];
-                withdrawals = Array.isArray(withdrawalsRes) ? withdrawalsRes : [];
-                userSessions = Array.isArray(sessionsRes) ? sessionsRes : [];
-                paymentSettings = (paymentsRes && !paymentsRes.error) ? paymentsRes : { crypto: {}, bank: {} };
-
-                const localState = getPortalState();
-                applyServerSnapshots(localState, statesRes, threadsRes);
-                savePortalState(localState);
-
-                const keys = Object.keys(localState.supportThreadsByUser || {});
-                const firstUser = users.find(u => u.role !== 'admin');
-                if (!selectedSupportUserKey) {
-                    selectedSupportUserKey = keys[0] || (firstUser ? String(firstUser._id) : null);
-                }
-
-                render();
-                startAdminPolling();
-            } catch (err) {
-                renderErrorState(err.message || 'Failed to load admin data');
-            }
-        }
-
-        async function setKycStatus(userId, verificationStatus) {
-            const ov = getKycOverrides();
-            ov[String(userId)] = verificationStatus;
-            localStorage.setItem('nf_admin_kyc_overrides_v1', JSON.stringify(ov));
-            await apiCall('/api/admin/kyc-status', { method: 'POST', body: JSON.stringify({ userId, verificationStatus }) });
-            logActivity(`Updated KYC for ${userId} to ${verificationStatus}`);
-            await loadData();
-        }
-
-        async function setTransferOutcome(userId, invoiceNo, status) {
-            const localState = getPortalState();
-            const item = (localState.transfersByUser[userId] || []).find(t => t.invoiceNo === invoiceNo);
-            if (item) {
-                item.status = status;
-                item.reason = status === 'succeeded' ? 'Cleared by admin' : (status === 'failed' ? 'Declined by admin' : 'Pending review');
-                savePortalState(localState);
-            }
-            await apiCall('/api/admin/transfer-status', { method: 'POST', body: JSON.stringify({ userId, invoiceNo, status }) });
-            logActivity(`Transfer ${invoiceNo} marked ${status}`);
-            await loadData();
-        }
-
-        async function setExternalOutcome(userId, extId, status) {
-            const localState = getPortalState();
-            const item = (localState.externalAccountsByUser[userId] || []).find(a => a.id === extId);
-            if (item) {
-                item.status = status;
-                savePortalState(localState);
-            }
-            await apiCall('/api/admin/external-status', { method: 'POST', body: JSON.stringify({ userId, extId, status }) });
-            logActivity(`External account ${extId} marked ${status}`);
-            await loadData();
-        }
-
-        function setDepositOutcome(userId, depId, status) {
-            const localState = getPortalState();
-            const item = (localState.depositsByUser[userId] || []).find(d => d.id === depId);
-            if (item) {
-                item.status = status;
-                savePortalState(localState);
-            }
-            logActivity(`Deposit ${depId} marked ${status}`);
-            render();
-        }
-
-        async function sendSupportReply() {
-            if (!selectedSupportUserKey) return alert('Select a user thread first');
-            const input = document.getElementById('adminSupportInput');
-            const text = (input?.value || '').trim();
-            if (!text) return;
-
-            const result = await apiCall('/api/admin/support/reply', {
-                method: 'POST',
-                body: JSON.stringify({ userId: selectedSupportUserKey, text })
-            });
-            if (result.error) return alert(result.error);
-
-            const localState = getPortalState();
-            localState.supportThreadsByUser[selectedSupportUserKey] = localState.supportThreadsByUser[selectedSupportUserKey] || [];
-            localState.supportThreadsByUser[selectedSupportUserKey].push(result.message);
-            savePortalState(localState);
-
-            input.value = '';
-            render();
-        }
-
-        async function clearUserDevices(userId) {
-            if (!confirm('Clear all devices for this user?')) return;
-            await apiCall('/api/admin/clear-user-sessions', { method: 'DELETE', body: JSON.stringify({ userId }) });
-            await loadData();
-        }
-
-        async function removeDeviceSession(sessionId) {
-            await apiCall('/api/admin/remove-session', { method: 'DELETE', body: JSON.stringify({ sessionId }) });
-            await loadData();
-        }
-
-        async function createUser() {
-            const username = document.getElementById('newUsername').value.trim();
-            const password = document.getElementById('newPassword').value;
-            const email = document.getElementById('newEmail').value.trim();
-            const balance = parseFloat(document.getElementById('newBalance').value) || 50000;
-            if (!username || !password || !email) return alert('Fill all fields');
-            const result = await apiCall('/api/admin/create-user', { method: 'POST', body: JSON.stringify({ username, password, email, initialBalance: balance }) });
-            if (result.success) await loadData(); else alert(result.error || 'Failed');
-        }
-
-        async function updateBalance(userId) {
-            const newBalance = parseFloat(document.getElementById(`bal_${userId}`).value);
-            if (isNaN(newBalance)) return;
-            await apiCall('/api/admin/update-balance', { method: 'POST', body: JSON.stringify({ userId, newBalance }) });
-            await loadData();
-        }
-
-        async function addFunds(userId) {
-            const amount = parseFloat(document.getElementById(`add_${userId}`).value);
-            if (isNaN(amount)) return;
-            await apiCall('/api/admin/add-funds', { method: 'POST', body: JSON.stringify({ userId, amount }) });
-            await loadData();
-        }
-
-        async function disableUser(userId, currentStatus) {
-            await apiCall('/api/admin/disable-user', { method: 'POST', body: JSON.stringify({ userId, isActive: !currentStatus }) });
-            await loadData();
-        }
-
-        async function resetUserPassword(userId) {
-            const newPassword = prompt('Enter new password:', 'password123');
-            if (!newPassword) return;
-            await apiCall('/api/admin/change-password', { method: 'POST', body: JSON.stringify({ userId, newPassword }) });
-            await loadData();
-        }
-
-        async function giveProfitToAll() {
-            const percent = parseFloat(prompt('Profit percentage for all users:', '10'));
-            if (isNaN(percent)) return;
-            await apiCall('/api/admin/give-profit', { method: 'POST', body: JSON.stringify({ percentage: percent }) });
-            await loadData();
-        }
-
-        async function updateStockPrice(stockId) {
-            const newPrice = parseFloat(document.getElementById(`price_${stockId}`).value);
-            if (isNaN(newPrice)) return;
-            await apiCall('/api/admin/update-stock', { method: 'POST', body: JSON.stringify({ stockId, newPrice }) });
-            await loadData();
-        }
-
-        async function skyrocketStock(stockId) {
-            await apiCall('/api/admin/skyrocket', { method: 'POST', body: JSON.stringify({ stockId }) });
-            await loadData();
-        }
-
-        function addNewStock() {
-            const name = document.getElementById('newStockName').value.trim().toUpperCase();
-            const category = document.getElementById('newStockCategory').value.trim() || 'Equity';
-            const price = parseFloat(document.getElementById('newStockPrice').value);
-            if (!name || isNaN(price) || price <= 0) return alert('Enter ticker and valid price');
-            stocks.push({ id: Date.now(), name, category, price, change: 0 });
-            logActivity(`Added stock ${name} (${category}) at $${price}`);
-            render();
-        }
-
-        async function approveWithdrawal(withdrawalId) {
-            await apiCall('/api/admin/approve-withdrawal', { method: 'POST', body: JSON.stringify({ withdrawalId }) });
-            await loadData();
-        }
-
-        async function rejectWithdrawal(withdrawalId) {
-            const reason = prompt('Reason for rejection:');
-            await apiCall('/api/admin/reject-withdrawal', { method: 'POST', body: JSON.stringify({ withdrawalId, reason }) });
-            await loadData();
-        }
-
-        async function updateCryptoWallets() {
-            await apiCall('/api/admin/update-crypto-wallets', {
-                method: 'POST',
-                body: JSON.stringify({
-                    btc: document.getElementById('crypto_btc').value,
-                    eth: document.getElementById('crypto_eth').value,
-                    usdt_trc20: document.getElementById('crypto_usdt_trc20').value,
-                    usdt_erc20: document.getElementById('crypto_usdt_erc20').value
-                })
-            });
-            await loadData();
-        }
-
-        async function updateBankInfo() {
-            await apiCall('/api/admin/update-bank-info', {
-                method: 'POST',
-                body: JSON.stringify({
-                    bankName: document.getElementById('bank_name').value,
-                    accountName: document.getElementById('bank_account_name').value,
-                    accountNumber: document.getElementById('bank_account_number').value,
-                    routingNumber: document.getElementById('bank_routing').value,
-                    swiftCode: document.getElementById('bank_swift').value,
-                    wireInstructions: document.getElementById('bank_instructions').value
-                })
-            });
-            await loadData();
-        }
-
-        function addInvestmentPlan() {
-            const name = document.getElementById('planName').value.trim();
-            const minAmount = parseFloat(document.getElementById('planMin').value) || 2500;
-            const targetReturn = document.getElementById('planReturn').value.trim() || '10%';
-            if (!name) return alert('Enter plan name');
-            adminState.plans.push({ id: 'PLN-' + Date.now().toString().slice(-4), name, minAmount, targetReturn, status: 'active' });
-            saveAdminState();
-            render();
-        }
-
-        function updateInvestmentStatus(invId, status) {
-            const inv = adminState.investments.find(i => i.id === invId);
-            if (inv) inv.status = status;
-            saveAdminState();
-            render();
-        }
-
-        function createStaffAccount() {
-            const name = document.getElementById('staffName').value.trim();
-            const username = document.getElementById('staffUsername').value.trim();
-            const role = document.getElementById('staffRole').value;
-            const financeAccess = document.getElementById('staffFinance').checked;
-            if (!name || !username) return alert('Enter name and username');
-            adminState.staff.push({ id: 'STF-' + Date.now().toString().slice(-4), name, username, role, financeAccess, requireOwnerApproval: true, status: 'active' });
-            saveAdminState();
-            render();
-        }
-
-        function setLoginApproval(reqId, status) {
-            const req = adminState.loginApprovals.find(r => r.id === reqId);
-            if (req) req.status = status;
-            saveAdminState();
-            render();
-        }
-
-        function resolveTicket(tktId, status) {
-            const t = adminState.tickets.find(x => x.id === tktId);
-            if (t) t.status = status;
-            saveAdminState();
-            render();
-        }
-
-        function sendAccountNotification() {
-            const target = document.getElementById('notifUser').value.trim() || 'all_users';
-            const text = document.getElementById('notifText').value.trim();
-            if (!text) return alert('Enter notification message');
-            adminState.notificationsSent.unshift({ target, text, time: new Date().toLocaleString() });
-            saveAdminState();
-            render();
-        }
-
-        function logout() {
-            stopAdminPolling();
-            localStorage.removeItem('token');
-            window.location.href = '/login.html';
-        }
-
-        function setTab(tab) {
-            currentTab = tab;
-            render();
-        }
-
-        function render() {
-            const localState = getPortalState();
-            const kycOverrides = getKycOverrides();
-            const nonAdminUsers = users.filter(u => u.role !== 'admin');
-            const totalBalance = nonAdminUsers.reduce((s, u) => s + Number(u.balance || 0), 0);
-            const activeInvCount = adminState.investments.filter(i => i.status === 'active').length;
-            const pendingInvCount = adminState.investments.filter(i => i.status === 'pending').length;
-            const completedInvCount = adminState.investments.filter(i => i.status === 'completed').length;
-
-            const allTransfers = [];
-            Object.entries(localState.transfersByUser || {}).forEach(([uid, list]) =>
-                (list || []).forEach(t => allTransfers.push({ uid, ...t }))
-            );
-            const allExternals = [];
-            Object.entries(localState.externalAccountsByUser || {}).forEach(([uid, list]) =>
-                (list || []).forEach(a => allExternals.push({ uid, ...a }))
-            );
-            const allDeposits = [];
-            Object.entries(localState.depositsByUser || {}).forEach(([uid, list]) =>
-                (list || []).forEach(d => allDeposits.push({ uid, ...d }))
-            );
-
-            const supportUserKeys = Array.from(new Set([
-                ...Object.keys(localState.supportThreadsByUser || {}),
-                ...nonAdminUsers.map(u => String(u._id))
-            ]));
-            const activeThread = localState.supportThreadsByUser[selectedSupportUserKey] || [];
-
-            const tabs = [
-                ['users', `Users & KYC (${nonAdminUsers.length})`],
-                ['investments', 'Investments & Reports'],
-                ['analytics', 'Website Analytics'],
-                ['stocks', 'Stock Management'],
-                ['transfers', `Transfers (${allTransfers.length})`],
-                ['externals', `External Accts (${allExternals.length})`],
-                ['deposits', `Deposits & Withdrawals (${withdrawals.filter(w => w.status === 'pending').length})`],
-                ['security', 'Security & Monitoring'],
-                ['staff', 'Admin & Staff'],
-                ['support', `Support & Alerts (${supportUserKeys.length})`],
-                ['payments', 'Payment Settings']
-            ];
-
-            const usersHtml = nonAdminUsers.map(user => {
-                const uid = String(user._id);
-                const userDevices = userSessions.filter(s => (s.userId?._id || s.userId) === user._id);
-                const kyc = kycOverrides[uid] || user.verificationStatus || 'pending';
-                return `
-                    <tr>
-                        <td><strong>${escAttr(user.fullName || user.username)}</strong> (@${escAttr(user.username)})<br><span style="color:#64748b;">${escAttr(user.email || '-')}</span><br><span style="color:#0284c7;">${escAttr(user.accountType || 'individual')} • ${escAttr(user.riskTolerance || 'moderate')} • ${escAttr(user.country || '-')}</span></td>
-                        <td>
-                            <span class="status-${user.isActive ? 'active' : 'disabled'}">${user.isActive ? 'Active' : 'Disabled'}</span><br>
-                            <select style="margin-top:6px;" onchange="setKycStatus('${escAttr(uid)}', this.value)">
-                                <option value="pending" ${kyc === 'pending' ? 'selected' : ''}>KYC: Pending</option>
-                                <option value="verified" ${kyc === 'verified' ? 'selected' : ''}>KYC: Verified</option>
-                                <option value="review_required" ${kyc === 'review_required' ? 'selected' : ''}>KYC: Review</option>
-                                <option value="rejected" ${kyc === 'rejected' ? 'selected' : ''}>KYC: Rejected</option>
-                            </select>
-                        </td>
-                        <td>
-                            <strong>$${Number(user.balance || 0).toLocaleString()}</strong>
-                            <div class="action-buttons" style="margin-top:5px;">
-                                <input type="number" id="bal_${escAttr(uid)}" placeholder="Set" style="width:76px; padding:4px;">
-                                <button class="btn-sm btn-primary" onclick="updateBalance('${escAttr(uid)}')">Set</button>
-                                <input type="number" id="add_${escAttr(uid)}" placeholder="Add" style="width:76px; padding:4px;">
-                                <button class="btn-sm btn-warning" onclick="addFunds('${escAttr(uid)}')">Add</button>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="device-list">${userDevices.map(s => `<div class="device-tag">${escAttr(s.deviceInfo || 'Device')} - ${escAttr(s.ipAddress || 'IP')}<button onclick="removeDeviceSession('${escAttr(s._id)}')">✕</button></div>`).join('') || '<span style="color:#94a3b8;">None</span>'}</div>
-                            <button class="btn-sm btn-outline" style="margin-top:5px;" onclick="clearUserDevices('${escAttr(uid)}')">Clear Devices</button>
-                        </td>
-                        <td class="action-buttons">
-                            <button class="btn-sm btn-primary" onclick="resetUserPassword('${escAttr(uid)}')">Reset PW</button>
-                            <button class="btn-sm ${user.isActive ? 'btn-danger' : 'btn-primary'}" onclick="disableUser('${escAttr(uid)}', ${Boolean(user.isActive)})">${user.isActive ? 'Disable' : 'Enable'}</button>
-                        </td>
-                    </tr>`;
-            }).join('');
-
-            const stocksHtml = stocks.map(s => `
-                <div class="stock-card">
-                    <h4>${escAttr(s.name)} <span style="font-size:11px; color:#0284c7;">(${escAttr(s.category || 'Equity')})</span></h4>
-                    <div class="stock-price">$${Number(s.price).toFixed(2)}</div>
-                    <div style="font-size:12px; margin-bottom:8px;">Change: <span class="${s.change >= 0 ? 'profit' : 'loss'}">${s.change >= 0 ? '+' : ''}${escAttr(s.change)}%</span></div>
-                    <input type="number" id="price_${escAttr(s.id)}" placeholder="New price" style="margin-bottom:6px;">
-                    <button class="btn-sm btn-primary" style="width:100%;" onclick="updateStockPrice(${Number(s.id)})">Update Price</button>
-                    <button class="btn-sm btn-warning" style="width:100%;" onclick="skyrocketStock(${Number(s.id)})">Skyrocket (+25%)</button>
-                </div>`).join('');
-
-            document.getElementById('app').innerHTML = `
-                <header class="header">
-                    <div class="header-container">
-                        <div class="logo-area">
-                            <div class="logo"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" stroke="#fff" stroke-width="2"/><path d="M30 50 L45 35 L55 45 L70 30" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/></svg></div>
-                            <div class="logo-text"><div class="northfield">NORTH FIELD</div><div class="investment">ADMIN CONTROL PANEL</div></div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:14px;">
-                            <span class="admin-badge">ADMIN: ${escAttr(currentAdmin?.username || '')}</span>
-                            <button class="logout-btn" onclick="logout()">Logout</button>
-                        </div>
-                    </div>
-                </header>
-
-                <div class="main-scroll">
-                    <div class="main-content">
-                        <div class="stats-grid">
-                            <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value">${nonAdminUsers.length}</div></div>
-                            <div class="stat-card"><div class="stat-label">Total Balance</div><div class="stat-value">$${totalBalance.toLocaleString()}</div></div>
-                            <div class="stat-card"><div class="stat-label">Active Investments</div><div class="stat-value">${activeInvCount}</div></div>
-                            <div class="stat-card"><div class="stat-label">Pending / Done Inv.</div><div class="stat-value">${pendingInvCount} / ${completedInvCount}</div></div>
-                            <div class="stat-card"><div class="stat-label">Online Visitors</div><div class="stat-value">${adminState.traffic.onlineNow}</div></div>
-                            <div class="stat-card"><div class="stat-label">Pending Login Approvals</div><div class="stat-value">${adminState.loginApprovals.filter(r => r.status === 'pending').length}</div></div>
-                        </div>
-
-                        <div class="tabs">
-                            ${tabs.map(([id, label]) => `<div class="tab ${currentTab === id ? 'active' : ''}" onclick="setTab('${escAttr(id)}')">${escAttr(label)}</div>`).join('')}
-                        </div>
-
-                        ${currentTab === 'users' ? `
-                            <div class="card">
-                                <h3>Create New User</h3>
-                                <div class="form-row">
-                                    <input type="text" id="newUsername" placeholder="Username">
-                                    <input type="password" id="newPassword" placeholder="Password">
-                                    <input type="email" id="newEmail" placeholder="Email">
-                                    <input type="number" id="newBalance" placeholder="Initial Balance" value="50000">
-                                    <button class="btn-sm btn-primary" onclick="createUser()">Create User</button>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <h3>User, Profile & KYC Management</h3>
-                                <button class="btn-sm btn-primary" style="margin-bottom:12px;" onclick="giveProfitToAll()">Give % Profit to All Users</button>
-                                <div class="table-wrapper"><table><thead><tr><th>User & Profile</th><th>Status & KYC</th><th>Balance</th><th>Devices</th><th>Actions</th></tr></thead><tbody>${usersHtml || '<tr><td colspan="5">No users</td></tr>'}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'investments' ? `
-                            <div class="card">
-                                <h3>Investment Plan Management</h3>
-                                <div class="form-row">
-                                    <input type="text" id="planName" placeholder="Plan Name">
-                                    <input type="number" id="planMin" placeholder="Min Amount ($)" value="2500">
-                                    <input type="text" id="planReturn" placeholder="Target Return (e.g., 10.5%)">
-                                    <button class="btn-sm btn-primary" onclick="addInvestmentPlan()">Add Plan</button>
-                                </div>
-                                <div class="table-wrapper" style="margin-top:12px;"><table><thead><tr><th>ID</th><th>Plan</th><th>Min</th><th>Target</th><th>Status</th></tr></thead><tbody>${adminState.plans.map(p => `<tr><td>${escAttr(p.id)}</td><td>${escAttr(p.name)}</td><td>$${Number(p.minAmount).toLocaleString()}</td><td>${escAttr(p.targetReturn)}</td><td><span class="status-active">${escAttr(p.status)}</span></td></tr>`).join('')}</tbody></table></div>
-                            </div>
-                            <div class="card">
-                                <h3>Individual Customer Portfolios & Investment History</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Customer</th><th>Plan</th><th>Amount</th><th>P&L</th><th>Status</th><th>Controls</th></tr></thead><tbody>${adminState.investments.map(i => `<tr><td>${escAttr(i.id)}</td><td>${escAttr(i.user)}</td><td>${escAttr(i.plan)}</td><td>$${Number(i.amount).toLocaleString()}</td><td class="profit">${escAttr(i.pnl)}</td><td><span class="status-${escAttr(i.status)}">${escAttr(i.status)}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="updateInvestmentStatus('${escAttr(i.id)}','active')">Active</button><button class="btn-sm btn-warning" onclick="updateInvestmentStatus('${escAttr(i.id)}','pending')">Pending</button><button class="btn-sm btn-outline" onclick="updateInvestmentStatus('${escAttr(i.id)}','completed')">Completed</button></td></tr>`).join('')}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'analytics' ? `
-                            <div class="card">
-                                <h3>Website Analytics & Traffic</h3>
-                                <div class="grid-3">
-                                    <div><strong>Visitors:</strong> Total ${adminState.traffic.totalVisitors} • Online ${adminState.traffic.onlineNow} • D/W/M: ${adminState.traffic.daily}/${adminState.traffic.weekly}/${adminState.traffic.monthly}</div>
-                                    <div><strong>Engagement:</strong> Views ${adminState.traffic.pageViews} • Unique ${adminState.traffic.uniqueVisitors} • Avg Time ${adminState.traffic.avgTime}</div>
-                                    <div><strong>Funnel:</strong> Login ${adminState.traffic.loginOpened} • Reg Visited ${adminState.traffic.regVisited} • Completed ${adminState.traffic.regCompleted} • Abandoned ${adminState.traffic.regAbandoned}</div>
-                                </div>
-                            </div>
-                            <div class="grid-3">
-                                <div class="card"><h3>Traffic Sources</h3>${adminState.traffic.sources.map(([k,v]) => `<div style="font-size:13px; margin-bottom:6px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}</div>
-                                <div class="card"><h3>Countries & Cities</h3>${adminState.traffic.locations.map(([k,v]) => `<div style="font-size:13px; margin-bottom:6px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}</div>
-                                <div class="card"><h3>Devices & Top Pages</h3>${adminState.traffic.devices.map(([k,v]) => `<div style="font-size:13px; margin-bottom:4px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}<div style="font-size:12px; color:#0284c7; margin-top:8px;">Top: ${escAttr(adminState.traffic.topPages.join(', '))}</div></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'stocks' ? `
-                            <div class="card">
-                                <h3>Add New Stock</h3>
-                                <div class="form-row">
-                                    <input type="text" id="newStockName" placeholder="Ticker (e.g., NVDA)">
-                                    <input type="text" id="newStockCategory" placeholder="Category (e.g., Tech, ETF)">
-                                    <input type="number" id="newStockPrice" placeholder="Price ($)">
-                                    <button class="btn-sm btn-primary" onclick="addNewStock()">Add Stock</button>
-                                </div>
-                            </div>
-                            <div class="card"><h3>Market Movements & Price Control</h3><div class="stocks-grid">${stocksHtml}</div></div>
-                        ` : ''}
-
-                        ${currentTab === 'transfers' ? `
-                            <div class="card">
-                                <h3>Transfer Invoices (Control Success / Fail)</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>Invoice</th><th>User ID</th><th>Route</th><th>Amount</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allTransfers.map(t => `<tr><td><strong>${escAttr(t.invoiceNo)}</strong></td><td>${escAttr(t.uid)}</td><td>${escAttr(t.fromAcct)} → ${escAttr(t.toAcct)}</td><td>$${Number(t.amount).toFixed(2)}</td><td><span class="status-${escAttr(t.status)}">${escAttr(String(t.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','succeeded')">Success</button><button class="btn-sm btn-danger" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','failed')">Fail</button><button class="btn-sm btn-warning" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','pending')">Pending</button></td></tr>`).join('') || '<tr><td colspan="6">No transfers</td></tr>'}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'externals' ? `
-                            <div class="card">
-                                <h3>Linked External Accounts (Control Success / Fail)</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User ID</th><th>Method</th><th>Label</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allExternals.map(a => `<tr><td>${escAttr(a.id)}</td><td>${escAttr(a.uid)}</td><td>${escAttr(a.provider)}</td><td>${escAttr(a.label)}</td><td><span class="status-${escAttr(a.status)}">${escAttr(String(a.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setExternalOutcome('${escAttr(a.uid)}','${escAttr(a.id)}','succeeded')">Success</button><button class="btn-sm btn-danger" onclick="setExternalOutcome('${escAttr(a.uid)}','${escAttr(a.id)}','failed')">Fail</button></td></tr>`).join('') || '<tr><td colspan="6">No linked accounts</td></tr>'}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'deposits' ? `
-                            <div class="card">
-                                <h3>Crypto Deposits (BTC / ETH)</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User ID</th><th>Asset</th><th>Amount</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allDeposits.map(d => `<tr><td>${escAttr(d.id)}</td><td>${escAttr(d.uid)}</td><td>${escAttr(d.asset)}</td><td>$${Number(d.amount).toFixed(2)}</td><td><span class="status-${escAttr(d.status)}">${escAttr(String(d.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setDepositOutcome('${escAttr(d.uid)}','${escAttr(d.id)}','approved')">Approve</button><button class="btn-sm btn-danger" onclick="setDepositOutcome('${escAttr(d.uid)}','${escAttr(d.id)}','rejected')">Reject</button></td></tr>`).join('') || '<tr><td colspan="6">No deposits</td></tr>'}</tbody></table></div>
-                            </div>
-                            <div class="card">
-                                <h3>Pending Withdrawals</h3>
-                                ${withdrawals.filter(w => w.status === 'pending').map(w => `<div style="padding:12px; border:1px solid #bae6fd; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between;"><div><strong>${escAttr(w.username || 'User')}</strong> • $${Number(w.amount).toFixed(2)} • ${escAttr(w.bankName)}</div><div class="action-buttons"><button class="btn-sm btn-primary" onclick="approveWithdrawal(${Number(w.id)})">Approve</button><button class="btn-sm btn-danger" onclick="rejectWithdrawal(${Number(w.id)})">Reject</button></div></div>`).join('') || '<p>No pending withdrawals</p>'}
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'security' ? `
-                            <div class="card">
-                                <h3>Security, IP Monitoring & Admin Activity Logs</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>IP</th><th>Severity</th></tr></thead><tbody>${adminState.securityLogs.map(l => `<tr><td>${escAttr(l.time)}</td><td>${escAttr(l.actor)}</td><td>${escAttr(l.event)}</td><td>${escAttr(l.ip)}</td><td><span class="status-${l.severity === 'alert' ? 'alert' : 'active'}">${escAttr(l.severity)}</span></td></tr>`).join('')}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'staff' ? `
-                            <div class="card">
-                                <h3>Login Approval Gate</h3>
-                                <div class="table-wrapper"><table><thead><tr><th>Request</th><th>Staff</th><th>Device</th><th>IP</th><th>Status</th><th>Controls</th></tr></thead><tbody>${adminState.loginApprovals.map(r => `<tr><td>${escAttr(r.id)}</td><td>${escAttr(r.staffUsername)}</td><td>${escAttr(r.device)}</td><td>${escAttr(r.ip)}</td><td><span class="status-${escAttr(r.status)}">${escAttr(r.status)}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setLoginApproval('${escAttr(r.id)}','approved')">Approve</button><button class="btn-sm btn-danger" onclick="setLoginApproval('${escAttr(r.id)}','rejected')">Deny</button></td></tr>`).join('')}</tbody></table></div>
-                            </div>
-                            <div class="card">
-                                <h3>Create Admin / Support Staff Account</h3>
-                                <div class="form-row">
-                                    <input type="text" id="staffName" placeholder="Full Name">
-                                    <input type="text" id="staffUsername" placeholder="Username">
-                                    <select id="staffRole"><option value="support_staff">Support Staff</option><option value="admin">Admin</option></select>
-                                    <label style="display:flex; align-items:center; gap:6px; font-size:12px;"><input type="checkbox" id="staffFinance"> Finance Access</label>
-                                    <button class="btn-sm btn-primary" onclick="createStaffAccount()">Create Staff</button>
-                                </div>
-                                <div class="table-wrapper" style="margin-top:12px;"><table><thead><tr><th>Name</th><th>User</th><th>Role</th><th>Finance Access</th><th>Device Gate</th></tr></thead><tbody>${adminState.staff.map(s => `<tr><td>${escAttr(s.name)}</td><td>${escAttr(s.username)}</td><td>${escAttr(s.role)}</td><td>${s.financeAccess ? 'Allowed' : 'Restricted'}</td><td>Owner Approval Required</td></tr>`).join('')}</tbody></table></div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'support' ? `
-                            <div class="card">
-                                <h3>Live Support Inbox (Isolated Per User)</h3>
-                                <div class="support-layout">
-                                    <div class="thread-list">
-                                        ${supportUserKeys.map(uid => {
-                                            const userObj = nonAdminUsers.find(u => String(u._id) === String(uid));
-                                            const msgs = localState.supportThreadsByUser[uid] || [];
-                                            const last = msgs[msgs.length - 1];
-                                            return `<button class="thread-item ${selectedSupportUserKey === uid ? 'active' : ''}" onclick="selectedSupportUserKey='${escAttr(uid)}'; render();"><div style="font-weight:700;">${escAttr(userObj?.username || uid)}</div><div style="font-size:11px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escAttr(last ? last.text : 'No messages yet')}</div></button>`;
-                                        }).join('')}
-                                    </div>
-                                    <div>
-                                        <div style="font-weight:700; margin-bottom:8px;">Active Thread: ${escAttr(selectedSupportUserKey || 'None')}</div>
-                                        <div class="chat-box">
-                                            ${activeThread.map(m => `<div class="msg ${escAttr(m.sender)}"><div>${escAttr(m.text)}</div><div style="font-size:10px; opacity:0.75; margin-top:3px;">${escAttr(m.sender)} • ${escAttr(m.time || '')}</div></div>`).join('') || '<div style="color:#64748b;">No messages yet.</div>'}
-                                        </div>
-                                        <div style="display:flex; gap:8px;">
-                                            <input type="text" id="adminSupportInput" placeholder="Reply to selected user..." onkeydown="if(event.key==='Enter') sendSupportReply()">
-                                            <button class="btn-sm btn-primary" onclick="sendSupportReply()">Send Reply</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="grid-2">
-                                <div class="card">
-                                    <h3>Support Tickets & Complaints</h3>
-                                    <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User</th><th>Subject</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>${adminState.tickets.map(t => `<tr><td>${escAttr(t.id)}</td><td>${escAttr(t.user)}</td><td>${escAttr(t.subject)}</td><td>${t.complaint ? 'Complaint' : 'Inquiry'}</td><td><span class="status-${escAttr(t.status)}">${escAttr(t.status)}</span></td><td><button class="btn-sm btn-primary" onclick="resolveTicket('${escAttr(t.id)}','resolved')">Resolve</button></td></tr>`).join('')}</tbody></table></div>
-                                </div>
-                                <div class="card">
-                                    <h3>Send Account Notification</h3>
-                                    <div class="form-row">
-                                        <input type="text" id="notifUser" placeholder="Username or all_users">
-                                        <input type="text" id="notifText" placeholder="Notification text">
-                                        <button class="btn-sm btn-primary" onclick="sendAccountNotification()">Send</button>
-                                    </div>
-                                    <ul style="margin:10px 0 0 18px; font-size:12px;">${adminState.notificationsSent.map(n => `<li><strong>${escAttr(n.target)}:</strong> ${escAttr(n.text)} (${escAttr(n.time)})</li>`).join('')}</ul>
-                                </div>
-                            </div>
-                        ` : ''}
-
-                        ${currentTab === 'payments' ? `
-                            <div class="grid-2">
-                                <div class="card">
-                                    <h3>Cryptocurrency Wallets</h3>
-                                    <div class="form-group"><label>BTC Address:</label><input type="text" id="crypto_btc" value="${escAttr(paymentSettings.crypto?.btc || '')}"></div>
-                                    <div class="form-group"><label>ETH Address:</label><input type="text" id="crypto_eth" value="${escAttr(paymentSettings.crypto?.eth || '')}"></div>
-                                    <div class="form-group"><label>USDT (TRC20):</label><input type="text" id="crypto_usdt_trc20" value="${escAttr(paymentSettings.crypto?.usdt_trc20 || '')}"></div>
-                                    <div class="form-group"><label>USDT (ERC20):</label><input type="text" id="crypto_usdt_erc20" value="${escAttr(paymentSettings.crypto?.usdt_erc20 || '')}"></div>
-                                    <button class="btn-sm btn-primary" onclick="updateCryptoWallets()">Save Crypto Wallets</button>
-                                </div>
-                                <div class="card">
-                                    <h3>Bank Wire Transfer</h3>
-                                    <div class="form-group"><label>Bank Name:</label><input type="text" id="bank_name" value="${escAttr(paymentSettings.bank?.bankName || '')}"></div>
-                                    <div class="form-group"><label>Account Name:</label><input type="text" id="bank_account_name" value="${escAttr(paymentSettings.bank?.accountName || '')}"></div>
-                                    <div class="form-group"><label>Account Number:</label><input type="text" id="bank_account_number" value="${escAttr(paymentSettings.bank?.accountNumber || '')}"></div>
-                                    <div class="form-group"><label>Routing Number:</label><input type="text" id="bank_routing" value="${escAttr(paymentSettings.bank?.routingNumber || '')}"></div>
-                                    <div class="form-group"><label>SWIFT Code:</label><input type="text" id="bank_swift" value="${escAttr(paymentSettings.bank?.swiftCode || '')}"></div>
-                                    <div class="form-group"><label>Instructions:</label><textarea id="bank_instructions" rows="3">${escAttr(paymentSettings.bank?.wireInstructions || '')}</textarea></div>
-                                    <button class="btn-sm btn-primary" onclick="updateBankInfo()">Save Bank Info</button>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                </div>
-
-                <footer class="footer">
-                    <div class="footer-container">
-                        <div class="footer-text">
-                            <p>Investment and insurance products and services are offered through Osaic Institutions, Inc., Member FINRA/SIPC. Northfield Investment Services is a trade name of Northfield Savings Bank.</p>
-                            <div class="footer-warning">Investment Products: NOT FDIC insured | NO bank guarantee | MAY lose value</div>
-                        </div>
-                        <div class="footer-bottom">&copy; 2026 Northfield Investment Services. All rights reserved.</div>
-                    </div>
-                </footer>
-            `;
-        }
-
-        window.addEventListener('beforeunload', stopAdminPolling);
-
-        Object.assign(window, {
-            loadData, setTab, logout, render, setKycStatus, setTransferOutcome, setExternalOutcome,
-            setDepositOutcome, sendSupportReply, clearUserDevices, removeDeviceSession, createUser,
-            updateBalance, addFunds, disableUser, resetUserPassword, giveProfitToAll, updateStockPrice,
-            skyrocketStock, addNewStock, approveWithdrawal, rejectWithdrawal, updateCryptoWallets,
-            updateBankInfo, addInvestmentPlan, updateInvestmentStatus, createStaffAccount,
-            setLoginApproval, resolveTicket, sendAccountNotification
-        });
-
-        loadData();
-    </script>
+ <div id="app" style="min-height: 100vh; display: flex; flex-direction: column;">Loading...</div>
+
+ <script>
+ const token = localStorage.getItem('token');
+ if (!token) window.location.href = '/login.html';
+
+ let currentAdmin = null;
+ let users = [];
+ let stocks = [];
+ let withdrawals = [];
+ let userSessions = [];
+ let portalStates = [];
+ let paymentSettings = { crypto: {}, bank: {} };
+ let currentTab = 'users';
+ let selectedSupportUserKey = null;
+ let pollTimer = null;
+ let passwordFeedback = null;
+
+ function escAttr(val) {
+ return String(val ?? '')
+ .replace(/&/g, '&amp;')
+ .replace(/"/g, '&quot;')
+ .replace(/'/g, '&#39;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;');
+ }
+
+ const adminState = JSON.parse(localStorage.getItem('nf_admin_state_v1') || 'null') || {
+ plans: [
+ { id: 'PLN-1', name: 'Hedged Equity Income', minAmount: 5000, targetReturn: '9.5%', status: 'active' },
+ { id: 'PLN-2', name: 'Balanced Growth Portfolio', minAmount: 2500, targetReturn: '11.2%', status: 'active' }
+ ],
+ investments: [
+ { id: 'INV-101', user: 'demo', plan: 'Hedged Equity Income', amount: 15000, status: 'active', pnl: '+8.4%' },
+ { id: 'INV-102', user: 'demo', plan: 'Balanced Growth Portfolio', amount: 5000, status: 'pending', pnl: '0.0%' }
+ ],
+ traffic: {
+ totalVisitors: 18420, onlineNow: 34, daily: 612, weekly: 4190, monthly: 18420,
+ pageViews: 64910, uniqueVisitors: 13840, loginOpened: 4920, regVisited: 2150,
+ regCompleted: 1180, regAbandoned: 970, avgTime: '4m 18s',
+ sources: [['Direct Links', '42%'], ['Google Search', '31%'], ['Facebook / Social', '15%'], ['Referrals', '12%']],
+ locations: [['United States', '54%'], ['United Kingdom', '14%'], ['Nigeria', '11%'], ['Canada', '9%']],
+ devices: [['iPhone (iOS)', '38%'], ['Android', '27%'], ['Windows', '22%'], ['Mac', '13%']],
+ topPages: ['/login.html', '/dashboard.html', '/admin.html']
+ },
+ staff: [
+ { id: 'STF-1', name: 'Lead Admin', username: 'admin', role: 'super_admin', financeAccess: true, requireOwnerApproval: true, status: 'active' }
+ ],
+ loginApprovals: [
+ { id: 'REQ-1', staffUsername: 'ops_analyst', device: 'Windows Chrome', ip: '102.89.44.12', status: 'pending' }
+ ],
+ securityLogs: [
+ { time: '2026-12-21 02:10', actor: 'admin', event: 'Admin panel loaded', ip: 'Session IP', severity: 'normal' }
+ ],
+ tickets: [
+ { id: 'TKT-1', user: 'demo', subject: 'Wire transfer assistance', status: 'open', complaint: false },
+ { id: 'TKT-2', user: 'demo', subject: 'Statement export inquiry', status: 'resolved', complaint: true }
+ ],
+ notificationsSent: []
+ };
+
+ function saveAdminState() {
+ localStorage.setItem('nf_admin_state_v1', JSON.stringify(adminState));
+ }
+
+ function getPortalState() {
+ return JSON.parse(localStorage.getItem('nf_portal_state_v1') || 'null') || {
+ watchlistByUser: {}, transfersByUser: {}, depositsByUser: {},
+ externalAccountsByUser: {}, trustedContactsByUser: {}, supportThreadsByUser: {}, twoFactorEnabled: true
+ };
+ }
+
+ function savePortalState(state) {
+ localStorage.setItem('nf_portal_state_v1', JSON.stringify(state));
+ }
+
+ function getKycOverrides() {
+ return JSON.parse(localStorage.getItem('nf_admin_kyc_overrides_v1') || '{}');
+ }
+
+ function logActivity(event) {
+ adminState.securityLogs.unshift({
+ time: new Date().toLocaleString(),
+ actor: currentAdmin?.username || 'admin',
+ event,
+ ip: 'Session IP',
+ severity: 'normal'
+ });
+ saveAdminState();
+ }
+
+ async function apiCall(endpoint, options = {}) {
+ const authHeader = token.startsWith('Bearer ') ? token : `Bearer ${token}`;
+ const res = await fetch(endpoint, {
+ headers: {
+ 'Content-Type': 'application/json',
+ 'Authorization': authHeader
+ },
+ ...options
+ });
+ const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+ if (!res.ok) {
+ return { error: data.error || `Request failed (${res.status})`, status: res.status };
+ }
+ return data;
+ }
+
+ function renderErrorState(message) {
+ stopAdminPolling();
+ document.getElementById('app').innerHTML = `
+ <div style="max-width:640px;margin:40px auto;background:#fff;border:1px solid #fecaca;border-radius:16px;padding:24px;">
+ <h2 style="color:#b91c1c;margin-bottom:10px;">Admin Panel Load Error</h2>
+ <p style="color:#334155;margin-bottom:18px;">${escAttr(message)}</p>
+ <button class="btn-sm btn-primary" onclick="loadData()">Retry</button>
+ <button class="btn-sm btn-outline" onclick="logout()">Re-login</button>
+ </div>
+ `;
+ }
+
+ function applyServerSnapshots(localState, statesRes, threadsRes) {
+ let changed = false;
+ if (threadsRes && threadsRes.threads && typeof threadsRes.threads === 'object') {
+ if (JSON.stringify(threadsRes.threads) !== JSON.stringify(localState.supportThreadsByUser || {})) {
+ localState.supportThreadsByUser = threadsRes.threads;
+ changed = true;
+ }
+ }
+ if (Array.isArray(statesRes)) {
+ portalStates = statesRes;
+ for (const ps of portalStates) {
+ const uid = String(ps.userId);
+ if (Array.isArray(ps.transfers) && JSON.stringify(ps.transfers) !== JSON.stringify(localState.transfersByUser[uid] || [])) {
+ localState.transfersByUser[uid] = ps.transfers;
+ changed = true;
+ }
+ if (Array.isArray(ps.externalAccounts) && JSON.stringify(ps.externalAccounts) !== JSON.stringify(localState.externalAccountsByUser[uid] || [])) {
+ localState.externalAccountsByUser[uid] = ps.externalAccounts;
+ changed = true;
+ }
+ if (Array.isArray(ps.deposits) && JSON.stringify(ps.deposits) !== JSON.stringify(localState.depositsByUser[uid] || [])) {
+ localState.depositsByUser[uid] = ps.deposits;
+ changed = true;
+ }
+ }
+ }
+ return changed;
+ }
+
+ async function pollAdminUpdates() {
+ if (document.hidden || !token || !currentAdmin) return;
+ try {
+ const [threadsRes, statesRes, withdrawalsRes] = await Promise.all([
+ apiCall('/api/admin/support/threads'),
+ apiCall('/api/admin/portal-states'),
+ apiCall('/api/admin/withdrawals')
+ ]);
+ const localState = getPortalState();
+ const changed = applyServerSnapshots(localState, statesRes, threadsRes);
+ if (Array.isArray(withdrawalsRes)) withdrawals = withdrawalsRes;
+
+ if (changed) {
+ savePortalState(localState);
+ const draft = document.getElementById('adminSupportInput')?.value || '';
+ render();
+ const nextInput = document.getElementById('adminSupportInput');
+ if (nextInput && draft) nextInput.value = draft;
+ }
+ } catch (_) {}
+ }
+
+ function startAdminPolling() {
+ stopAdminPolling();
+ pollTimer = setInterval(pollAdminUpdates, 4000);
+ }
+
+ function stopAdminPolling() {
+ if (pollTimer) {
+ clearInterval(pollTimer);
+ pollTimer = null;
+ }
+ }
+
+ async function loadData() {
+ try {
+ const admin = await apiCall('/api/me');
+ if (admin.status === 401 || admin.status === 403 || admin.role !== 'admin') {
+ stopAdminPolling();
+ localStorage.removeItem('token');
+ window.location.href = '/login.html';
+ return;
+ }
+ currentAdmin = admin;
+
+ const [usersRes, stocksRes, withdrawalsRes, paymentsRes, sessionsRes, statesRes, threadsRes] = await Promise.all([
+ apiCall('/api/admin/users'),
+ apiCall('/api/stocks'),
+ apiCall('/api/admin/withdrawals'),
+ apiCall('/api/admin/payment-settings'),
+ apiCall('/api/admin/sessions'),
+ apiCall('/api/admin/portal-states'),
+ apiCall('/api/admin/support/threads')
+ ]);
+
+ users = Array.isArray(usersRes) ? usersRes : [];
+ stocks = Array.isArray(stocksRes) ? stocksRes : [];
+ withdrawals = Array.isArray(withdrawalsRes) ? withdrawalsRes : [];
+ userSessions = Array.isArray(sessionsRes) ? sessionsRes : [];
+ paymentSettings = (paymentsRes && !paymentsRes.error) ? paymentsRes : { crypto: {}, bank: {} };
+
+ const localState = getPortalState();
+ applyServerSnapshots(localState, statesRes, threadsRes);
+ savePortalState(localState);
+
+ const keys = Object.keys(localState.supportThreadsByUser || {});
+ const firstUser = users.find(u => u.role !== 'admin');
+ if (!selectedSupportUserKey) {
+ selectedSupportUserKey = keys[0] || (firstUser ? String(firstUser._id) : null);
+ }
+
+ render();
+ startAdminPolling();
+ } catch (err) {
+ renderErrorState(err.message || 'Failed to load admin data');
+ }
+ }
+
+ async function changeOwnAdminPassword() {
+ const currentPassword = document.getElementById('adminCurrentPassword')?.value || '';
+ const newPassword = document.getElementById('adminNewPassword')?.value || '';
+ const confirmPassword = document.getElementById('adminConfirmPassword')?.value || '';
+
+ if (!currentPassword || !newPassword) {
+ passwordFeedback = { type: 'err', text: 'Enter both your current password and new password.' };
+ return render();
+ }
+ if (newPassword.length < 6) {
+ passwordFeedback = { type: 'err', text: 'New password must be at least 6 characters.' };
+ return render();
+ }
+ if (newPassword !== confirmPassword) {
+ passwordFeedback = { type: 'err', text: 'New password and confirmation do not match.' };
+ return render();
+ }
+
+ const result = await apiCall('/api/admin/change-password-self', {
+ method: 'POST',
+ body: JSON.stringify({ currentPassword, newPassword })
+ });
+
+ if (result.error) {
+ passwordFeedback = { type: 'err', text: result.error };
+ } else {
+ passwordFeedback = { type: 'ok', text: 'Admin password updated successfully.' };
+ logActivity('Changed own admin password');
+ }
+ render();
+ }
+
+ function openPasswordTab() {
+ passwordFeedback = null;
+ setTab('security');
+ }
+
+ async function setKycStatus(userId, verificationStatus) {
+ const ov = getKycOverrides();
+ ov[String(userId)] = verificationStatus;
+ localStorage.setItem('nf_admin_kyc_overrides_v1', JSON.stringify(ov));
+ await apiCall('/api/admin/kyc-status', { method: 'POST', body: JSON.stringify({ userId, verificationStatus }) });
+ logActivity(`Updated KYC for ${userId} to ${verificationStatus}`);
+ await loadData();
+ }
+
+ async function setTransferOutcome(userId, invoiceNo, status) {
+ const localState = getPortalState();
+ const item = (localState.transfersByUser[userId] || []).find(t => t.invoiceNo === invoiceNo);
+ if (item) {
+ item.status = status;
+ item.reason = status === 'succeeded' ? 'Cleared by admin' : (status === 'failed' ? 'Declined by admin' : 'Pending review');
+ savePortalState(localState);
+ }
+ await apiCall('/api/admin/transfer-status', { method: 'POST', body: JSON.stringify({ userId, invoiceNo, status }) });
+ logActivity(`Transfer ${invoiceNo} marked ${status}`);
+ await loadData();
+ }
+
+ async function setExternalOutcome(userId, extId, status) {
+ const localState = getPortalState();
+ const item = (localState.externalAccountsByUser[userId] || []).find(a => a.id === extId);
+ if (item) {
+ item.status = status;
+ savePortalState(localState);
+ }
+ await apiCall('/api/admin/external-status', { method: 'POST', body: JSON.stringify({ userId, extId, status }) });
+ logActivity(`External account ${extId} marked ${status}`);
+ await loadData();
+ }
+
+ function setDepositOutcome(userId, depId, status) {
+ const localState = getPortalState();
+ const item = (localState.depositsByUser[userId] || []).find(d => d.id === depId);
+ if (item) {
+ item.status = status;
+ savePortalState(localState);
+ }
+ logActivity(`Deposit ${depId} marked ${status}`);
+ render();
+ }
+
+ async function sendSupportReply() {
+ if (!selectedSupportUserKey) return alert('Select a user thread first');
+ const input = document.getElementById('adminSupportInput');
+ const text = (input?.value || '').trim();
+ if (!text) return;
+
+ const result = await apiCall('/api/admin/support/reply', {
+ method: 'POST',
+ body: JSON.stringify({ userId: selectedSupportUserKey, text })
+ });
+ if (result.error) return alert(result.error);
+
+ const localState = getPortalState();
+ localState.supportThreadsByUser[selectedSupportUserKey] = localState.supportThreadsByUser[selectedSupportUserKey] || [];
+ localState.supportThreadsByUser[selectedSupportUserKey].push(result.message);
+ savePortalState(localState);
+
+ input.value = '';
+ render();
+ }
+
+ async function clearUserDevices(userId) {
+ if (!confirm('Clear all devices for this user?')) return;
+ await apiCall('/api/admin/clear-user-sessions', { method: 'DELETE', body: JSON.stringify({ userId }) });
+ await loadData();
+ }
+
+ async function removeDeviceSession(sessionId) {
+ await apiCall('/api/admin/remove-session', { method: 'DELETE', body: JSON.stringify({ sessionId }) });
+ await loadData();
+ }
+
+ async function createUser() {
+ const username = document.getElementById('newUsername').value.trim();
+ const password = document.getElementById('newPassword').value;
+ const email = document.getElementById('newEmail').value.trim();
+ const balance = parseFloat(document.getElementById('newBalance').value) || 50000;
+ if (!username || !password || !email) return alert('Fill all fields');
+ const result = await apiCall('/api/admin/create-user', { method: 'POST', body: JSON.stringify({ username, password, email, initialBalance: balance }) });
+ if (result.success) await loadData(); else alert(result.error || 'Failed');
+ }
+
+ async function updateBalance(userId) {
+ const newBalance = parseFloat(document.getElementById(`bal_${userId}`).value);
+ if (isNaN(newBalance)) return;
+ await apiCall('/api/admin/update-balance', { method: 'POST', body: JSON.stringify({ userId, newBalance }) });
+ await loadData();
+ }
+
+ async function addFunds(userId) {
+ const amount = parseFloat(document.getElementById(`add_${userId}`).value);
+ if (isNaN(amount)) return;
+ await apiCall('/api/admin/add-funds', { method: 'POST', body: JSON.stringify({ userId, amount }) });
+ await loadData();
+ }
+
+ async function disableUser(userId, currentStatus) {
+ await apiCall('/api/admin/disable-user', { method: 'POST', body: JSON.stringify({ userId, isActive: !currentStatus }) });
+ await loadData();
+ }
+
+ async function resetUserPassword(userId) {
+ const newPassword = prompt('Enter new password:', 'password123');
+ if (!newPassword) return;
+ await apiCall('/api/admin/change-password', { method: 'POST', body: JSON.stringify({ userId, newPassword }) });
+ await loadData();
+ }
+
+ async function giveProfitToAll() {
+ const percent = parseFloat(prompt('Profit percentage for all users:', '10'));
+ if (isNaN(percent)) return;
+ await apiCall('/api/admin/give-profit', { method: 'POST', body: JSON.stringify({ percentage: percent }) });
+ await loadData();
+ }
+
+ async function updateStockPrice(stockId) {
+ const newPrice = parseFloat(document.getElementById(`price_${stockId}`).value);
+ if (isNaN(newPrice)) return;
+ await apiCall('/api/admin/update-stock', { method: 'POST', body: JSON.stringify({ stockId, newPrice }) });
+ await loadData();
+ }
+
+ async function skyrocketStock(stockId) {
+ await apiCall('/api/admin/skyrocket', { method: 'POST', body: JSON.stringify({ stockId }) });
+ await loadData();
+ }
+
+ function addNewStock() {
+ const name = document.getElementById('newStockName').value.trim().toUpperCase();
+ const category = document.getElementById('newStockCategory').value.trim() || 'Equity';
+ const price = parseFloat(document.getElementById('newStockPrice').value);
+ if (!name || isNaN(price) || price <= 0) return alert('Enter ticker and valid price');
+ stocks.push({ id: Date.now(), name, category, price, change: 0 });
+ logActivity(`Added stock ${name} (${category}) at $${price}`);
+ render();
+ }
+
+ async function approveWithdrawal(withdrawalId) {
+ await apiCall('/api/admin/approve-withdrawal', { method: 'POST', body: JSON.stringify({ withdrawalId }) });
+ await loadData();
+ }
+
+ async function rejectWithdrawal(withdrawalId) {
+ const reason = prompt('Reason for rejection:');
+ await apiCall('/api/admin/reject-withdrawal', { method: 'POST', body: JSON.stringify({ withdrawalId, reason }) });
+ await loadData();
+ }
+
+ async function updateCryptoWallets() {
+ await apiCall('/api/admin/update-crypto-wallets', {
+ method: 'POST',
+ body: JSON.stringify({
+ btc: document.getElementById('crypto_btc').value,
+ eth: document.getElementById('crypto_eth').value,
+ usdt_trc20: document.getElementById('crypto_usdt_trc20').value,
+ usdt_erc20: document.getElementById('crypto_usdt_erc20').value
+ })
+ });
+ await loadData();
+ }
+
+ async function updateBankInfo() {
+ await apiCall('/api/admin/update-bank-info', {
+ method: 'POST',
+ body: JSON.stringify({
+ bankName: document.getElementById('bank_name').value,
+ accountName: document.getElementById('bank_account_name').value,
+ accountNumber: document.getElementById('bank_account_number').value,
+ routingNumber: document.getElementById('bank_routing').value,
+ swiftCode: document.getElementById('bank_swift').value,
+ wireInstructions: document.getElementById('bank_instructions').value
+ })
+ });
+ await loadData();
+ }
+
+ function addInvestmentPlan() {
+ const name = document.getElementById('planName').value.trim();
+ const minAmount = parseFloat(document.getElementById('planMin').value) || 2500;
+ const targetReturn = document.getElementById('planReturn').value.trim() || '10%';
+ if (!name) return alert('Enter plan name');
+ adminState.plans.push({ id: 'PLN-' + Date.now().toString().slice(-4), name, minAmount, targetReturn, status: 'active' });
+ saveAdminState();
+ render();
+ }
+
+ function updateInvestmentStatus(invId, status) {
+ const inv = adminState.investments.find(i => i.id === invId);
+ if (inv) inv.status = status;
+ saveAdminState();
+ render();
+ }
+
+ function createStaffAccount() {
+ const name = document.getElementById('staffName').value.trim();
+ const username = document.getElementById('staffUsername').value.trim();
+ const role = document.getElementById('staffRole').value;
+ const financeAccess = document.getElementById('staffFinance').checked;
+ if (!name || !username) return alert('Enter name and username');
+ adminState.staff.push({ id: 'STF-' + Date.now().toString().slice(-4), name, username, role, financeAccess, requireOwnerApproval: true, status: 'active' });
+ saveAdminState();
+ render();
+ }
+
+ function setLoginApproval(reqId, status) {
+ const req = adminState.loginApprovals.find(r => r.id === reqId);
+ if (req) req.status = status;
+ saveAdminState();
+ render();
+ }
+
+ function resolveTicket(tktId, status) {
+ const t = adminState.tickets.find(x => x.id === tktId);
+ if (t) t.status = status;
+ saveAdminState();
+ render();
+ }
+
+ function sendAccountNotification() {
+ const target = document.getElementById('notifUser').value.trim() || 'all_users';
+ const text = document.getElementById('notifText').value.trim();
+ if (!text) return alert('Enter notification message');
+ adminState.notificationsSent.unshift({ target, text, time: new Date().toLocaleString() });
+ saveAdminState();
+ render();
+ }
+
+ function logout() {
+ stopAdminPolling();
+ localStorage.removeItem('token');
+ window.location.href = '/login.html';
+ }
+
+ function setTab(tab) {
+ currentTab = tab;
+ render();
+ }
+
+ function render() {
+ const localState = getPortalState();
+ const kycOverrides = getKycOverrides();
+ const nonAdminUsers = users.filter(u => u.role !== 'admin');
+ const totalBalance = nonAdminUsers.reduce((s, u) => s + Number(u.balance || 0), 0);
+ const activeInvCount = adminState.investments.filter(i => i.status === 'active').length;
+ const pendingInvCount = adminState.investments.filter(i => i.status === 'pending').length;
+ const completedInvCount = adminState.investments.filter(i => i.status === 'completed').length;
+
+ const allTransfers = [];
+ Object.entries(localState.transfersByUser || {}).forEach(([uid, list]) =>
+ (list || []).forEach(t => allTransfers.push({ uid, ...t }))
+ );
+ const allExternals = [];
+ Object.entries(localState.externalAccountsByUser || {}).forEach(([uid, list]) =>
+ (list || []).forEach(a => allExternals.push({ uid, ...a }))
+ );
+ const allDeposits = [];
+ Object.entries(localState.depositsByUser || {}).forEach(([uid, list]) =>
+ (list || []).forEach(d => allDeposits.push({ uid, ...d }))
+ );
+
+ const supportUserKeys = Array.from(new Set([
+ ...Object.keys(localState.supportThreadsByUser || {}),
+ ...nonAdminUsers.map(u => String(u._id))
+ ]));
+ const activeThread = localState.supportThreadsByUser[selectedSupportUserKey] || [];
+
+ const tabs = [
+ ['users', `Users & KYC (${nonAdminUsers.length})`],
+ ['investments', 'Investments & Reports'],
+ ['analytics', 'Website Analytics'],
+ ['stocks', 'Stock Management'],
+ ['transfers', `Transfers (${allTransfers.length})`],
+ ['externals', `External Accts (${allExternals.length})`],
+ ['deposits', `Deposits & Withdrawals (${withdrawals.filter(w => w.status === 'pending').length})`],
+ ['security', 'Security & Password'],
+ ['staff', 'Admin & Staff'],
+ ['support', `Support & Alerts (${supportUserKeys.length})`],
+ ['payments', 'Payment Settings']
+ ];
+
+ const usersHtml = nonAdminUsers.map(user => {
+ const uid = String(user._id);
+ const userDevices = userSessions.filter(s => (s.userId?._id || s.userId) === user._id);
+ const kyc = kycOverrides[uid] || user.verificationStatus || 'pending';
+ return `
+ <tr>
+ <td><strong>${escAttr(user.fullName || user.username)}</strong> (@${escAttr(user.username)})<br><span style="color:#64748b;">${escAttr(user.email || '-')}</span><br><span style="color:#0284c7;">${escAttr(user.accountType || 'individual')} • ${escAttr(user.riskTolerance || 'moderate')} • ${escAttr(user.country || '-')}</span></td>
+ <td>
+ <span class="status-${user.isActive ? 'active' : 'disabled'}">${user.isActive ? 'Active' : 'Disabled'}</span><br>
+ <select style="margin-top:6px;" onchange="setKycStatus('${escAttr(uid)}', this.value)">
+ <option value="pending" ${kyc === 'pending' ? 'selected' : ''}>KYC: Pending</option>
+ <option value="verified" ${kyc === 'verified' ? 'selected' : ''}>KYC: Verified</option>
+ <option value="review_required" ${kyc === 'review_required' ? 'selected' : ''}>KYC: Review</option>
+ <option value="rejected" ${kyc === 'rejected' ? 'selected' : ''}>KYC: Rejected</option>
+ </select>
+ </td>
+ <td>
+ <strong>$${Number(user.balance || 0).toLocaleString()}</strong>
+ <div class="action-buttons" style="margin-top:5px;">
+ <input type="number" id="bal_${escAttr(uid)}" placeholder="Set" style="width:76px; padding:4px;">
+ <button class="btn-sm btn-primary" onclick="updateBalance('${escAttr(uid)}')">Set</button>
+ <input type="number" id="add_${escAttr(uid)}" placeholder="Add" style="width:76px; padding:4px;">
+ <button class="btn-sm btn-warning" onclick="addFunds('${escAttr(uid)}')">Add</button>
+ </div>
+ </td>
+ <td>
+ <div class="device-list">${userDevices.map(s => `<div class="device-tag">${escAttr(s.deviceInfo || 'Device')} - ${escAttr(s.ipAddress || 'IP')}<button onclick="removeDeviceSession('${escAttr(s._id)}')">✕</button></div>`).join('') || '<span style="color:#94a3b8;">None</span>'}</div>
+ <button class="btn-sm btn-outline" style="margin-top:5px;" onclick="clearUserDevices('${escAttr(uid)}')">Clear Devices</button>
+ </td>
+ <td class="action-buttons">
+ <button class="btn-sm btn-primary" onclick="resetUserPassword('${escAttr(uid)}')">Reset PW</button>
+ <button class="btn-sm ${user.isActive ? 'btn-danger' : 'btn-primary'}" onclick="disableUser('${escAttr(uid)}', ${Boolean(user.isActive)})">${user.isActive ? 'Disable' : 'Enable'}</button>
+ </td>
+ </tr>`;
+ }).join('');
+
+ const stocksHtml = stocks.map(s => `
+ <div class="stock-card">
+ <h4>${escAttr(s.name)} <span style="font-size:11px; color:#0284c7;">(${escAttr(s.category || 'Equity')})</span></h4>
+ <div class="stock-price">$${Number(s.price).toFixed(2)}</div>
+ <div style="font-size:12px; margin-bottom:8px;">Change: <span class="${s.change >= 0 ? 'profit' : 'loss'}">${s.change >= 0 ? '+' : ''}${escAttr(s.change)}%</span></div>
+ <input type="number" id="price_${escAttr(s.id)}" placeholder="New price" style="margin-bottom:6px;">
+ <button class="btn-sm btn-primary" style="width:100%;" onclick="updateStockPrice(${Number(s.id)})">Update Price</button>
+ <button class="btn-sm btn-warning" style="width:100%;" onclick="skyrocketStock(${Number(s.id)})">Skyrocket (+25%)</button>
+ </div>`).join('');
+
+ document.getElementById('app').innerHTML = `
+ <header class="header">
+ <div class="header-container">
+ <div class="logo-area">
+ <div class="logo"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" stroke="#fff" stroke-width="2"/><path d="M30 50 L45 35 L55 45 L70 30" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/></svg></div>
+ <div class="logo-text"><div class="northfield">NORTH FIELD</div><div class="investment">ADMIN CONTROL PANEL</div></div>
+ </div>
+ <div class="header-actions">
+ <span class="admin-badge">ADMIN: ${escAttr(currentAdmin?.username || '')}</span>
+ <button class="header-btn" onclick="openPasswordTab()">Change Password</button>
+ <button class="logout-btn" onclick="logout()">Logout</button>
+ </div>
+ </div>
+ </header>
+
+ <div class="main-content">
+ <div class="stats-grid">
+ <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value">${nonAdminUsers.length}</div></div>
+ <div class="stat-card"><div class="stat-label">Total Balance</div><div class="stat-value">$${totalBalance.toLocaleString()}</div></div>
+ <div class="stat-card"><div class="stat-label">Active Investments</div><div class="stat-value">${activeInvCount}</div></div>
+ <div class="stat-card"><div class="stat-label">Pending / Done Inv.</div><div class="stat-value">${pendingInvCount} / ${completedInvCount}</div></div>
+ <div class="stat-card"><div class="stat-label">Online Visitors</div><div class="stat-value">${adminState.traffic.onlineNow}</div></div>
+ <div class="stat-card"><div class="stat-label">Pending Login Approvals</div><div class="stat-value">${adminState.loginApprovals.filter(r => r.status === 'pending').length}</div></div>
+ </div>
+
+ <div class="tabs">
+ ${tabs.map(([id, label]) => `<div class="tab ${currentTab === id ? 'active' : ''}" onclick="setTab('${escAttr(id)}')">${escAttr(label)}</div>`).join('')}
+ </div>
+
+ ${currentTab === 'users' ? `
+ <div class="card">
+ <h3>Create New User</h3>
+ <div class="form-row">
+ <input type="text" id="newUsername" placeholder="Username">
+ <input type="password" id="newPassword" placeholder="Password">
+ <input type="email" id="newEmail" placeholder="Email">
+ <input type="number" id="newBalance" placeholder="Initial Balance" value="50000">
+ <button class="btn-sm btn-primary" onclick="createUser()">Create User</button>
+ </div>
+ </div>
+ <div class="card">
+ <h3>User, Profile & KYC Management</h3>
+ <button class="btn-sm btn-primary" style="margin-bottom:12px;" onclick="giveProfitToAll()">Give % Profit to All Users</button>
+ <div class="table-wrapper"><table><thead><tr><th>User & Profile</th><th>Status & KYC</th><th>Balance</th><th>Devices</th><th>Actions</th></tr></thead><tbody>${usersHtml || '<tr><td colspan="5">No users</td></tr>'}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'investments' ? `
+ <div class="card">
+ <h3>Investment Plan Management</h3>
+ <div class="form-row">
+ <input type="text" id="planName" placeholder="Plan Name">
+ <input type="number" id="planMin" placeholder="Min Amount ($)" value="2500">
+ <input type="text" id="planReturn" placeholder="Target Return (e.g., 10.5%)">
+ <button class="btn-sm btn-primary" onclick="addInvestmentPlan()">Add Plan</button>
+ </div>
+ <div class="table-wrapper" style="margin-top:12px;"><table><thead><tr><th>ID</th><th>Plan</th><th>Min</th><th>Target</th><th>Status</th></tr></thead><tbody>${adminState.plans.map(p => `<tr><td>${escAttr(p.id)}</td><td>${escAttr(p.name)}</td><td>$${Number(p.minAmount).toLocaleString()}</td><td>${escAttr(p.targetReturn)}</td><td><span class="status-active">${escAttr(p.status)}</span></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ <div class="card">
+ <h3>Individual Customer Portfolios & Investment History</h3>
+ <div class="table-wrapper"><table><thead><tr><th>ID</th><th>Customer</th><th>Plan</th><th>Amount</th><th>P&L</th><th>Status</th><th>Controls</th></tr></thead><tbody>${adminState.investments.map(i => `<tr><td>${escAttr(i.id)}</td><td>${escAttr(i.user)}</td><td>${escAttr(i.plan)}</td><td>$${Number(i.amount).toLocaleString()}</td><td class="profit">${escAttr(i.pnl)}</td><td><span class="status-${escAttr(i.status)}">${escAttr(i.status)}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="updateInvestmentStatus('${escAttr(i.id)}','active')">Active</button><button class="btn-sm btn-warning" onclick="updateInvestmentStatus('${escAttr(i.id)}','pending')">Pending</button><button class="btn-sm btn-outline" onclick="updateInvestmentStatus('${escAttr(i.id)}','completed')">Completed</button></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'analytics' ? `
+ <div class="card">
+ <h3>Website Analytics & Traffic</h3>
+ <div class="grid-3">
+ <div><strong>Visitors:</strong> Total ${adminState.traffic.totalVisitors} • Online ${adminState.traffic.onlineNow} • D/W/M: ${adminState.traffic.daily}/${adminState.traffic.weekly}/${adminState.traffic.monthly}</div>
+ <div><strong>Engagement:</strong> Views ${adminState.traffic.pageViews} • Unique ${adminState.traffic.uniqueVisitors} • Avg Time ${adminState.traffic.avgTime}</div>
+ <div><strong>Funnel:</strong> Login ${adminState.traffic.loginOpened} • Reg Visited ${adminState.traffic.regVisited} • Completed ${adminState.traffic.regCompleted} • Abandoned ${adminState.traffic.regAbandoned}</div>
+ </div>
+ </div>
+ <div class="grid-3">
+ <div class="card"><h3>Traffic Sources</h3>${adminState.traffic.sources.map(([k,v]) => `<div style="font-size:13px; margin-bottom:6px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}</div>
+ <div class="card"><h3>Countries & Cities</h3>${adminState.traffic.locations.map(([k,v]) => `<div style="font-size:13px; margin-bottom:6px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}</div>
+ <div class="card"><h3>Devices & Top Pages</h3>${adminState.traffic.devices.map(([k,v]) => `<div style="font-size:13px; margin-bottom:4px;">${escAttr(k)}: <strong>${escAttr(v)}</strong></div>`).join('')}<div style="font-size:12px; color:#0284c7; margin-top:8px;">Top: ${escAttr(adminState.traffic.topPages.join(', '))}</div></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'stocks' ? `
+ <div class="card">
+ <h3>Add New Stock</h3>
+ <div class="form-row">
+ <input type="text" id="newStockName" placeholder="Ticker (e.g., NVDA)">
+ <input type="text" id="newStockCategory" placeholder="Category (e.g., Tech, ETF)">
+ <input type="number" id="newStockPrice" placeholder="Price ($)">
+ <button class="btn-sm btn-primary" onclick="addNewStock()">Add Stock</button>
+ </div>
+ </div>
+ <div class="card"><h3>Market Movements & Price Control</h3><div class="stocks-grid">${stocksHtml}</div></div>
+ ` : ''}
+
+ ${currentTab === 'transfers' ? `
+ <div class="card">
+ <h3>Transfer Invoices (Control Success / Fail)</h3>
+ <div class="table-wrapper"><table><thead><tr><th>Invoice</th><th>User ID</th><th>Route</th><th>Amount</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allTransfers.map(t => `<tr><td><strong>${escAttr(t.invoiceNo)}</strong></td><td>${escAttr(t.uid)}</td><td>${escAttr(t.fromAcct)} → ${escAttr(t.toAcct)}</td><td>$${Number(t.amount).toFixed(2)}</td><td><span class="status-${escAttr(t.status)}">${escAttr(String(t.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','succeeded')">Success</button><button class="btn-sm btn-danger" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','failed')">Fail</button><button class="btn-sm btn-warning" onclick="setTransferOutcome('${escAttr(t.uid)}','${escAttr(t.invoiceNo)}','pending')">Pending</button></td></tr>`).join('') || '<tr><td colspan="6">No transfers</td></tr>'}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'externals' ? `
+ <div class="card">
+ <h3>Linked External Accounts (Control Success / Fail)</h3>
+ <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User ID</th><th>Method</th><th>Label</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allExternals.map(a => `<tr><td>${escAttr(a.id)}</td><td>${escAttr(a.uid)}</td><td>${escAttr(a.provider)}</td><td>${escAttr(a.label)}</td><td><span class="status-${escAttr(a.status)}">${escAttr(String(a.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setExternalOutcome('${escAttr(a.uid)}','${escAttr(a.id)}','succeeded')">Success</button><button class="btn-sm btn-danger" onclick="setExternalOutcome('${escAttr(a.uid)}','${escAttr(a.id)}','failed')">Fail</button></td></tr>`).join('') || '<tr><td colspan="6">No linked accounts</td></tr>'}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'deposits' ? `
+ <div class="card">
+ <h3>Crypto Deposits (BTC / ETH)</h3>
+ <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User ID</th><th>Asset</th><th>Amount</th><th>Status</th><th>Controls</th></tr></thead><tbody>${allDeposits.map(d => `<tr><td>${escAttr(d.id)}</td><td>${escAttr(d.uid)}</td><td>${escAttr(d.asset)}</td><td>$${Number(d.amount).toFixed(2)}</td><td><span class="status-${escAttr(d.status)}">${escAttr(String(d.status).toUpperCase())}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setDepositOutcome('${escAttr(d.uid)}','${escAttr(d.id)}','approved')">Approve</button><button class="btn-sm btn-danger" onclick="setDepositOutcome('${escAttr(d.uid)}','${escAttr(d.id)}','rejected')">Reject</button></td></tr>`).join('') || '<tr><td colspan="6">No deposits</td></tr>'}</tbody></table></div>
+ </div>
+ <div class="card">
+ <h3>Pending Withdrawals</h3>
+ ${withdrawals.filter(w => w.status === 'pending').map(w => `<div class="withdrawal-row"><div><strong>${escAttr(w.username || 'User')}</strong> • $${Number(w.amount).toFixed(2)} • ${escAttr(w.bankName)}</div><div class="action-buttons"><button class="btn-sm btn-primary" onclick="approveWithdrawal(${Number(w.id)})">Approve</button><button class="btn-sm btn-danger" onclick="rejectWithdrawal(${Number(w.id)})">Reject</button></div></div>`).join('') || '<p>No pending withdrawals</p>'}
+ </div>
+ ` : ''}
+
+ ${currentTab === 'security' ? `
+ <div class="card">
+ <h3>Customize Admin Password</h3>
+ <p style="font-size:13px; color:#475569; margin-bottom:12px;">Signed in as <strong>${escAttr(currentAdmin?.username || 'admin')}</strong>. Minimum 6 characters.</p>
+ <div class="form-row">
+ <div class="form-group" style="margin:0;"><label for="adminCurrentPassword">Current Password</label><input type="password" id="adminCurrentPassword" autocomplete="current-password" placeholder="Enter current password"></div>
+ <div class="form-group" style="margin:0;"><label for="adminNewPassword">New Password</label><input type="password" id="adminNewPassword" autocomplete="new-password" placeholder="At least 6 characters"></div>
+ <div class="form-group" style="margin:0;"><label for="adminConfirmPassword">Confirm New Password</label><input type="password" id="adminConfirmPassword" autocomplete="new-password" placeholder="Re-enter new password"></div>
+ <button class="btn-sm btn-primary" onclick="changeOwnAdminPassword()">Save New Password</button>
+ </div>
+ ${passwordFeedback ? `<div class="feedback-msg ${passwordFeedback.type === 'ok' ? 'feedback-ok' : 'feedback-err'}">${escAttr(passwordFeedback.text)}</div>` : ''}
+ </div>
+ <div class="card">
+ <h3>Security, IP Monitoring & Admin Activity Logs</h3>
+ <div class="table-wrapper"><table><thead><tr><th>Time</th><th>Actor</th><th>Event</th><th>IP</th><th>Severity</th></tr></thead><tbody>${adminState.securityLogs.map(l => `<tr><td>${escAttr(l.time)}</td><td>${escAttr(l.actor)}</td><td>${escAttr(l.event)}</td><td>${escAttr(l.ip)}</td><td><span class="status-${l.severity === 'alert' ? 'alert' : 'active'}">${escAttr(l.severity)}</span></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'staff' ? `
+ <div class="card">
+ <h3>Login Approval Gate</h3>
+ <div class="table-wrapper"><table><thead><tr><th>Request</th><th>Staff</th><th>Device</th><th>IP</th><th>Status</th><th>Controls</th></tr></thead><tbody>${adminState.loginApprovals.map(r => `<tr><td>${escAttr(r.id)}</td><td>${escAttr(r.staffUsername)}</td><td>${escAttr(r.device)}</td><td>${escAttr(r.ip)}</td><td><span class="status-${escAttr(r.status)}">${escAttr(r.status)}</span></td><td class="action-buttons"><button class="btn-sm btn-primary" onclick="setLoginApproval('${escAttr(r.id)}','approved')">Approve</button><button class="btn-sm btn-danger" onclick="setLoginApproval('${escAttr(r.id)}','rejected')">Deny</button></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ <div class="card">
+ <h3>Create Admin / Support Staff Account</h3>
+ <div class="form-row">
+ <input type="text" id="staffName" placeholder="Full Name">
+ <input type="text" id="staffUsername" placeholder="Username">
+ <select id="staffRole"><option value="support_staff">Support Staff</option><option value="admin">Admin</option></select>
+ <label style="display:flex; align-items:center; gap:6px; font-size:12px;"><input type="checkbox" id="staffFinance"> Finance Access</label>
+ <button class="btn-sm btn-primary" onclick="createStaffAccount()">Create Staff</button>
+ </div>
+ <div class="table-wrapper" style="margin-top:12px;"><table><thead><tr><th>Name</th><th>User</th><th>Role</th><th>Finance Access</th><th>Device Gate</th></tr></thead><tbody>${adminState.staff.map(s => `<tr><td>${escAttr(s.name)}</td><td>${escAttr(s.username)}</td><td>${escAttr(s.role)}</td><td>${s.financeAccess ? 'Allowed' : 'Restricted'}</td><td>Owner Approval Required</td></tr>`).join('')}</tbody></table></div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'support' ? `
+ <div class="card">
+ <h3>Live Support Inbox (Isolated Per User)</h3>
+ <div class="support-layout">
+ <div class="thread-list">
+ ${supportUserKeys.map(uid => {
+ const userObj = nonAdminUsers.find(u => String(u._id) === String(uid));
+ const msgs = localState.supportThreadsByUser[uid] || [];
+ const last = msgs[msgs.length - 1];
+ return `<button class="thread-item ${selectedSupportUserKey === uid ? 'active' : ''}" onclick="selectedSupportUserKey='${escAttr(uid)}'; render();"><div style="font-weight:700;">${escAttr(userObj?.username || uid)}</div><div style="font-size:11px; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escAttr(last ? last.text : 'No messages yet')}</div></button>`;
+ }).join('')}
+ </div>
+ <div>
+ <div style="font-weight:700; margin-bottom:8px;">Active Thread: ${escAttr(selectedSupportUserKey || 'None')}</div>
+ <div class="chat-box">
+ ${activeThread.map(m => `<div class="msg ${escAttr(m.sender)}"><div>${escAttr(m.text)}</div><div style="font-size:10px; opacity:0.75; margin-top:3px;">${escAttr(m.sender)} • ${escAttr(m.time || '')}</div></div>`).join('') || '<div style="color:#64748b;">No messages yet.</div>'}
+ </div>
+ <div style="display:flex; gap:8px;">
+ <input type="text" id="adminSupportInput" placeholder="Reply to selected user..." onkeydown="if(event.key==='Enter') sendSupportReply()">
+ <button class="btn-sm btn-primary" onclick="sendSupportReply()">Send Reply</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="grid-2">
+ <div class="card">
+ <h3>Support Tickets & Complaints</h3>
+ <div class="table-wrapper"><table><thead><tr><th>ID</th><th>User</th><th>Subject</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>${adminState.tickets.map(t => `<tr><td>${escAttr(t.id)}</td><td>${escAttr(t.user)}</td><td>${escAttr(t.subject)}</td><td>${t.complaint ? 'Complaint' : 'Inquiry'}</td><td><span class="status-${escAttr(t.status)}">${escAttr(t.status)}</span></td><td><button class="btn-sm btn-primary" onclick="resolveTicket('${escAttr(t.id)}','resolved')">Resolve</button></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ <div class="card">
+ <h3>Send Account Notification</h3>
+ <div class="form-row">
+ <input type="text" id="notifUser" placeholder="Username or all_users">
+ <input type="text" id="notifText" placeholder="Notification text">
+ <button class="btn-sm btn-primary" onclick="sendAccountNotification()">Send</button>
+ </div>
+ <ul style="margin:10px 0 0 18px; font-size:12px;">${adminState.notificationsSent.map(n => `<li><strong>${escAttr(n.target)}:</strong> ${escAttr(n.text)} (${escAttr(n.time)})</li>`).join('')}</ul>
+ </div>
+ </div>
+ ` : ''}
+
+ ${currentTab === 'payments' ? `
+ <div class="grid-2">
+ <div class="card">
+ <h3>Cryptocurrency Wallets</h3>
+ <div class="form-group"><label>BTC Address:</label><input type="text" id="crypto_btc" value="${escAttr(paymentSettings.crypto?.btc || '')}"></div>
+ <div class="form-group"><label>ETH Address:</label><input type="text" id="crypto_eth" value="${escAttr(paymentSettings.crypto?.eth || '')}"></div>
+ <div class="form-group"><label>USDT (TRC20):</label><input type="text" id="crypto_usdt_trc20" value="${escAttr(paymentSettings.crypto?.usdt_trc20 || '')}"></div>
+ <div class="form-group"><label>USDT (ERC20):</label><input type="text" id="crypto_usdt_erc20" value="${escAttr(paymentSettings.crypto?.usdt_erc20 || '')}"></div>
+ <button class="btn-sm btn-primary" onclick="updateCryptoWallets()">Save Crypto Wallets</button>
+ </div>
+ <div class="card">
+ <h3>Bank Wire Transfer</h3>
+ <div class="form-group"><label>Bank Name:</label><input type="text" id="bank_name" value="${escAttr(paymentSettings.bank?.bankName || '')}"></div>
+ <div class="form-group"><label>Account Name:</label><input type="text" id="bank_account_name" value="${escAttr(paymentSettings.bank?.accountName || '')}"></div>
+ <div class="form-group"><label>Account Number:</label><input type="text" id="bank_account_number" value="${escAttr(paymentSettings.bank?.accountNumber || '')}"></div>
+ <div class="form-group"><label>Routing Number:</label><input type="text" id="bank_routing" value="${escAttr(paymentSettings.bank?.routingNumber || '')}"></div>
+ <div class="form-group"><label>SWIFT Code:</label><input type="text" id="bank_swift" value="${escAttr(paymentSettings.bank?.swiftCode || '')}"></div>
+ <div class="form-group"><label>Instructions:</label><textarea id="bank_instructions" rows="3">${escAttr(paymentSettings.bank?.wireInstructions || '')}</textarea></div>
+ <button class="btn-sm btn-primary" onclick="updateBankInfo()">Save Bank Info</button>
+ </div>
+ </div>
+ ` : ''}
+ </div>
+
+ <footer class="footer">
+ <div class="footer-container">
+ <div class="footer-text">
+ <p>Investment and insurance products and services are offered through Osaic Institutions, Inc., Member FINRA/SIPC. Northfield Investment Services is a trade name of Northfield Savings Bank.</p>
+ <div class="footer-warning">Investment Products: NOT FDIC insured | NO bank guarantee | MAY lose value</div>
+ </div>
+ <div class="footer-bottom">&copy; 2026 Northfield Investment Services. All rights reserved.</div>
+ </div>
+ </footer>
+ `;
+ }
+
+ window.addEventListener('beforeunload', stopAdminPolling);
+
+ Object.assign(window, {
+ loadData, setTab, logout, render, openPasswordTab, changeOwnAdminPassword,
+ setKycStatus, setTransferOutcome, setExternalOutcome, setDepositOutcome,
+ sendSupportReply, clearUserDevices, removeDeviceSession, createUser,
+ updateBalance, addFunds, disableUser, resetUserPassword, giveProfitToAll,
+ updateStockPrice, skyrocketStock, addNewStock, approveWithdrawal,
+ rejectWithdrawal, updateCryptoWallets, updateBankInfo, addInvestmentPlan,
+ updateInvestmentStatus, createStaffAccount, setLoginApproval, resolveTicket,
+ sendAccountNotification
+ });
+
+ loadData();
+ </script>
 </body>
 </html>

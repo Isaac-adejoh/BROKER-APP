@@ -93,11 +93,6 @@ const Setting = mongoose.model('Setting', settingSchema);
 const SupportMessage = mongoose.model('SupportMessage', supportMessageSchema);
 const PortalState = mongoose.model('PortalState', portalStateSchema);
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/broker')
-    .then(() => console.log('MongoDB connected'))
-    .catch(err => console.log('MongoDB error:', err));
-
 async function initData() {
     const stockCount = await Stock.countDocuments();
     if (stockCount === 0) {
@@ -111,11 +106,17 @@ async function initData() {
         ]);
     }
 
-    const adminExists = await User.findOne({ role: 'admin' });
-    if (!adminExists) {
-        const hashedPassword = await bcrypt.hash('admin123', 10);
-        await User.create({
-            username: 'admin',
+    const adminUsername = (process.env.SEED_ADMIN_USER || 'admin').trim();
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'admin123';
+    const demoUsername = (process.env.SEED_DEMO_USER || 'demo').trim();
+    const demoPassword = process.env.SEED_DEMO_PASSWORD || 'demo123';
+    const forceResetSeedUsers = process.env.FORCE_RESET_SEED_USERS === 'true';
+
+    let adminUser = await User.findOne({ username: adminUsername });
+    if (!adminUser) {
+        const hashedPassword = await bcrypt.hash(adminPassword, 10);
+        adminUser = await User.create({
+            username: adminUsername,
             password: hashedPassword,
             email: 'admin@broker.com',
             balance: 0,
@@ -123,13 +124,18 @@ async function initData() {
             verificationStatus: 'verified',
             isActive: true
         });
+    } else if (forceResetSeedUsers) {
+        adminUser.password = await bcrypt.hash(adminPassword, 10);
+        adminUser.role = 'admin';
+        adminUser.isActive = true;
+        await adminUser.save();
     }
 
-    const userExists = await User.findOne({ username: 'demo' });
-    if (!userExists) {
-        const hashedPassword = await bcrypt.hash('demo123', 10);
-        await User.create({
-            username: 'demo',
+    let demoUser = await User.findOne({ username: demoUsername });
+    if (!demoUser) {
+        const hashedPassword = await bcrypt.hash(demoPassword, 10);
+        demoUser = await User.create({
+            username: demoUsername,
             password: hashedPassword,
             email: 'demo@user.com',
             fullName: 'Demo Client',
@@ -138,6 +144,10 @@ async function initData() {
             verificationStatus: 'pending',
             isActive: true
         });
+    } else if (forceResetSeedUsers) {
+        demoUser.password = await bcrypt.hash(demoPassword, 10);
+        demoUser.isActive = true;
+        await demoUser.save();
     }
 
     const cryptoSetting = await Setting.findOne({ key: 'crypto_wallets' });
@@ -169,7 +179,17 @@ async function initData() {
     }
 }
 
-initData();
+// Connect to MongoDB and run idempotent seeding after connection
+mongoose.connection.on('connected', () => {
+    console.log('MongoDB connected');
+    initData().catch(err => console.error('initData error:', err));
+});
+
+mongoose.connection.on('error', err => {
+    console.error('MongoDB error:', err);
+});
+
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/broker');
 
 function getClientIp(req) {
     return req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
@@ -214,7 +234,10 @@ app.post('/api/register', async (req, res) => {
             thematicPreferences
         } = req.body;
 
-        if (!fullName || !username || !email || !password || !country) {
+        const cleanUsername = String(username || '').trim();
+        const cleanEmail = String(email || '').trim().toLowerCase();
+
+        if (!fullName || !cleanUsername || !cleanEmail || !password || !country) {
             return res.status(400).json({ error: 'Missing required fields' });
         }
         if (password.length < 8) {
@@ -224,7 +247,7 @@ app.post('/api/register', async (req, res) => {
             return res.status(400).json({ error: 'Passwords do not match' });
         }
 
-        const existing = await User.findOne({ $or: [{ username }, { email }] });
+        const existing = await User.findOne({ $or: [{ username: cleanUsername }, { email: cleanEmail }] });
         if (existing) {
             return res.status(400).json({ error: 'Username or email already exists' });
         }
@@ -232,8 +255,8 @@ app.post('/api/register', async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
         const created = await User.create({
             fullName,
-            username,
-            email,
+            username: cleanUsername,
+            email: cleanEmail,
             password: hashedPassword,
             twoFactorPref: twoFactorPref || 'email',
             phone: phone || '',
@@ -268,8 +291,18 @@ app.post('/api/register', async (req, res) => {
 // ============ LOGIN ROUTE WITH DEVICE LIMIT ============
 app.post('/api/login', async (req, res) => {
     try {
-        const { username, password } = req.body;
-        const user = await User.findOne({ $or: [{ username }, { email: username }] });
+        const rawIdentifier = String(req.body?.username ?? req.body?.email ?? '').trim();
+        const password = String(req.body?.password ?? '');
+        if (!rawIdentifier || !password) {
+            return res.status(400).json({ error: 'Invalid credentials' });
+        }
+
+        const user = await User.findOne({
+            $or: [
+                { username: rawIdentifier },
+                { email: rawIdentifier.toLowerCase() }
+            ]
+        });
         if (!user) return res.status(400).json({ error: 'Invalid credentials' });
         if (!user.isActive) return res.status(400).json({ error: 'Account disabled' });
 

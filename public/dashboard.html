@@ -25,6 +25,10 @@
             color: var(--text);
         }
 
+        body.menu-open {
+            overflow: hidden;
+        }
+
         .header {
             background: var(--navy);
             padding: 12px 20px;
@@ -43,6 +47,30 @@
             gap: 12px;
             flex-wrap: wrap;
         }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            border: 1px solid rgba(125, 211, 252, 0.45);
+            background: rgba(56, 189, 248, 0.14);
+            color: #e0f2fe;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .menu-toggle:hover { background: rgba(56, 189, 248, 0.28); }
 
         .logo-area { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
@@ -109,6 +137,17 @@
             flex: 1;
         }
 
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 34, 57, 0.55);
+            z-index: 190;
+        }
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
         .sidebar {
             background: var(--surface);
             border: 1px solid #bae6fd;
@@ -118,6 +157,32 @@
             position: sticky;
             top: 84px;
             box-shadow: 0 8px 24px rgba(10, 34, 57, 0.05);
+        }
+
+        .sidebar-header {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 6px 12px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 0.4px;
+        }
+        .sidebar-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--navy);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
         }
 
         .nav-btn {
@@ -432,26 +497,40 @@
         .footer-bottom { text-align: center; font-size: 10px; color: #94a3b8; padding-top: 12px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
 
         @media (max-width: 1024px) {
+            .menu-toggle {
+                display: inline-flex;
+            }
             .shell {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 16px;
                 padding: 16px;
             }
             .sidebar {
-                position: static;
-                display: flex;
-                gap: 6px;
-                overflow-x: auto;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(290px, 84vw);
+                border-radius: 0 18px 18px 0;
+                border-top: none;
+                border-right: 3px solid var(--sky);
+                padding: 16px 14px 24px;
+                overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
-                padding: 10px;
-                scrollbar-width: thin;
+                z-index: 200;
+                transform: translateX(-105%);
+                transition: transform 0.25s ease;
+                box-shadow: 0 16px 40px rgba(10, 34, 57, 0.28);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .sidebar-header {
+                display: flex;
             }
             .nav-btn {
-                width: auto;
-                margin-bottom: 0;
-                flex-shrink: 0;
-                padding: 8px 13px;
-                border-radius: 999px;
+                padding: 12px 14px;
+                font-size: 14px;
             }
             .grid-2 { grid-template-columns: minmax(0, 1fr); }
         }
@@ -481,6 +560,7 @@
         let supportMessages = [];
         let currentTab = 'overview';
         let supportPollTimer = null;
+        let mobileMenuOpen = false;
 
         const portalState = JSON.parse(localStorage.getItem('nf_portal_state_v1') || 'null') || {
             watchlistByUser: {},
@@ -513,6 +593,15 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function toggleMobileMenu(forceState) {
+            mobileMenuOpen = typeof forceState === 'boolean' ? forceState : !mobileMenuOpen;
+            const sidebar = document.getElementById('dashboardSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('open', mobileMenuOpen);
+            if (backdrop) backdrop.classList.toggle('open', mobileMenuOpen);
+            document.body.classList.toggle('menu-open', mobileMenuOpen);
         }
 
         async function apiCall(endpoint, options = {}) {
@@ -582,6 +671,8 @@
 
         async function setTab(tab) {
             currentTab = tab;
+            mobileMenuOpen = false;
+            document.body.classList.remove('menu-open');
             if (tab === 'support') {
                 await loadSupportMessages(false);
             }
@@ -945,17 +1036,20 @@
             document.getElementById('app').innerHTML = `
                 <header class="header">
                     <div class="header-container">
-                        <div class="logo-area">
-                            <div class="logo">
-                                <svg viewBox="0 0 100 100" fill="none">
-                                    <circle cx="50" cy="50" r="45" stroke="#ffffff" stroke-width="2"/>
-                                    <path d="M30 50 L45 35 L55 45 L70 30" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
-                                    <path d="M30 50 L45 65 L55 55 L70 70" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                                </svg>
-                            </div>
-                            <div class="logo-text">
-                                <div class="northfield">J.P. Morgan Wealth Management</div>
-                                <div class="investment">INVESTMENT SERVICES</div>
+                        <div class="header-left">
+                            <button type="button" class="menu-toggle" aria-label="Open navigation menu" onclick="toggleMobileMenu()">☰</button>
+                            <div class="logo-area">
+                                <div class="logo">
+                                    <svg viewBox="0 0 100 100" fill="none">
+                                        <circle cx="50" cy="50" r="45" stroke="#ffffff" stroke-width="2"/>
+                                        <path d="M30 50 L45 35 L55 45 L70 30" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M30 50 L45 65 L55 55 L70 70" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="logo-text">
+                                    <div class="northfield">J.P. Morgan Wealth Management</div>
+                                    <div class="investment">INVESTMENT SERVICES</div>
+                                </div>
                             </div>
                         </div>
                         <div class="user-info">
@@ -966,8 +1060,14 @@
                     </div>
                 </header>
 
+                <div id="sidebarBackdrop" class="sidebar-backdrop ${mobileMenuOpen ? 'open' : ''}" onclick="toggleMobileMenu(false)"></div>
+
                 <div class="shell">
-                    <aside class="sidebar">
+                    <aside id="dashboardSidebar" class="sidebar ${mobileMenuOpen ? 'open' : ''}">
+                        <div class="sidebar-header">
+                            <span class="sidebar-title">Menu</span>
+                            <button type="button" class="sidebar-close" aria-label="Close navigation menu" onclick="toggleMobileMenu(false)">✕</button>
+                        </div>
                         ${navItems.map(([id, label]) => `
                             <button class="nav-btn ${currentTab === id ? 'active' : ''}" onclick="setTab('${id}')">${label}</button>
                         `).join('')}
@@ -1174,6 +1274,7 @@
             }
         }
 
+        window.toggleMobileMenu = toggleMobileMenu;
         loadData();
     </script>
     <script src="/dashboard-sync.js"></script>

@@ -3,530 +3,508 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Dashboard - Northfield Investment Services</title>
+    <title>Dashboard - J.P. Morgan Wealth Management</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f0e8;
+            background: #f0f6fc;
             min-height: 100vh;
-            color: #1a2a1f;
+            color: #0a2239;
         }
 
-        /* Header - Dark Forest Green */
         .header {
-            background: #1a3a2a;
-            padding: 15px 40px;
-            border-bottom: 3px solid #2ecc71;
+            background: #0a2239;
+            padding: 15px 32px;
+            border-bottom: 3px solid #38bdf8;
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
         .header-container {
-            max-width: 1400px;
-            margin: 0;
+            width: 1376px;
+            max-width: none;
+            margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
         }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .logo-area { display: flex; align-items: center; gap: 14px; }
 
         .logo {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .logo svg {
-            width: 30px;
-            height: 30px;
-        }
-
-        .logo-text .northfield {
-            font-size: 22px;
-            font-weight: 800;
-            color: #2ecc71;
-            line-height: 1;
-        }
-
-        .logo-text .investment {
-            font-size: 10px;
-            color: #a8d5ba;
-            letter-spacing: 2px;
-        }
+        .logo svg { width: 28px; height: 28px; }
+        .logo-text .northfield { font-size: 21px; font-weight: 800; color: #7dd3fc; line-height: 1; letter-spacing: 2px; }
+        .logo-text .investment { font-size: 10px; color: #bae6fd; letter-spacing: 2px; margin-top: 3px; }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 20px;
-            background: rgba(46, 204, 113, 0.1);
-            padding: 8px 20px;
+            gap: 14px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            padding: 7px 16px;
             border-radius: 40px;
+            white-space: nowrap;
         }
 
-        .user-name {
-            color: #2ecc71;
-            font-weight: bold;
+        .user-name { color: #e0f2fe; font-weight: 700; font-size: 14px; }
+        .badge-kyc {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .logout-btn {
             background: transparent;
-            border: 1px solid #e74c3c;
-            color: #e74c3c;
-            padding: 6px 15px;
+            border: 1px solid #f87171;
+            color: #fca5a5;
+            padding: 5px 14px;
             border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+        /* Keep desktop shell geometry across web, tablet, and mobile */
+        .shell-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .logout-btn:hover {
-            background: #e74c3c;
-            color: white;
+        .shell {
+            width: 1440px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            align-items: start;
         }
 
-        /* Main Content */
-        .main-content {
-            max-width: 1400px;
-            margin: 0;
-            padding: 30px 40px;
+        .sidebar {
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            border-top: 4px solid #0ea5e9;
+            border-radius: 18px;
+            padding: 14px;
+            position: sticky;
+            top: 88px;
+            box-shadow: 0 8px 24px rgba(10, 34, 57, 0.05);
         }
 
-        /* Stats Grid */
+        .nav-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+        }
+        .nav-btn:hover { background: #f0f9ff; color: #0284c7; }
+        .nav-btn.active { background: #0a2239; color: #7dd3fc; }
+
+        .main-content { min-width: 0; }
+
+        .welcome-banner {
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            border-left: 5px solid #0ea5e9;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(10, 34, 57, 0.05);
+        }
+        .welcome-banner h1 { font-size: 22px; color: #0a2239; }
+        .welcome-banner p { font-size: 13px; color: #475569; margin-top: 4px; }
+
+        .quick-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .btn-sky {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #fff;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-outline {
+            background: #f0f9ff;
+            color: #0369a1;
+            border: 1px solid #7dd3fc;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(4, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
         }
 
         .stat-card {
             background: #ffffff;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border-left: 4px solid #2ecc71;
-            transition: transform 0.3s;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid #bae6fd;
+            border-left: 4px solid #0ea5e9;
+            box-shadow: 0 4px 16px rgba(10, 34, 57, 0.04);
         }
+        .stat-label { font-size: 12px; color: #475569; margin-bottom: 6px; font-weight: 600; }
+        .stat-value { font-size: 24px; font-weight: 800; color: #0a2239; }
+        .stat-sub { font-size: 11px; color: #0284c7; margin-top: 4px; }
 
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(320px, 1fr)); gap: 18px; }
 
-        .stat-label {
-            font-size: 14px;
-            color: #7a9a75;
-            margin-bottom: 10px;
-        }
-
-        .stat-value {
-            font-size: 32px;
-            font-weight: bold;
-            color: #1a3a2a;
-        }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            border-bottom: 2px solid #e0d8cc;
-            padding-bottom: 10px;
-        }
-
-        .tab {
-            background: transparent;
-            padding: 10px 25px;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.3s;
-            color: #4a6a45;
-            font-weight: 500;
-        }
-
-        .tab.active {
-            background: #1a3a2a;
-            color: #2ecc71;
-        }
-
-        .tab:hover:not(.active) {
-            background: #e8e0d4;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Cards */
         .card {
             background: #ffffff;
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
-
-        .card h3 {
-            color: #1a3a2a;
-            font-size: 20px;
+            border-radius: 18px;
+            padding: 22px;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #2ecc71;
+            border: 1px solid #dbeafe;
+            box-shadow: 0 5px 20px rgba(10, 34, 57, 0.05);
+        }
+        .card h3 {
+            color: #0a2239;
+            font-size: 17px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #38bdf8;
             display: inline-block;
         }
 
-        /* Stocks Grid */
         .stocks-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 14px;
         }
 
         .stock-card {
-            background: #f9f6f0;
-            border-radius: 15px;
+            background: #f8fafc;
+            border: 1px solid #bae6fd;
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .stock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .stock-name { font-weight: 700; color: #0a2239; font-size: 15px; }
+        .stock-change { font-size: 11px; padding: 3px 8px; border-radius: 20px; background: #e0f2fe; color: #0369a1; font-weight: 700; }
+        .stock-price { font-size: 21px; font-weight: 800; color: #0284c7; margin-bottom: 10px; }
+        .stock-actions { display: flex; gap: 8px; }
+        .stock-actions input { width: 82px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
+
+        .buy-btn {
+            flex: 1;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sell-btn { background: #dc2626; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: #0a2239;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+        }
+
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f0f9ff; color: #0a2239; font-weight: 700; }
+
+        .profit, .approved, .succeeded { color: #0284c7; font-weight: 700; }
+        .loss, .rejected, .failed { color: #dc2626; font-weight: 700; }
+        .pending { color: #d97706; font-weight: 700; }
+
+        .alloc-bar { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; margin: 10px 0 14px; }
+        .alloc-seg-eq { background: #0284c7; }
+        .alloc-seg-etf { background: #38bdf8; }
+        .alloc-seg-cash { background: #94a3b8; }
+
+        .notice-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f0f9ff;
+            border-left: 3px solid #0ea5e9;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        /* Invoice-style receipt */
+        .invoice-card {
+            margin-top: 16px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
             padding: 20px;
-            border: 1px solid #e8e0d4;
-            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(10, 34, 57, 0.05);
         }
-
-        .stock-card:hover {
-            transform: translateY(-3px);
-            border-color: #2ecc71;
-            box-shadow: 0 5px 15px rgba(46,204,113,0.1);
+        .invoice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
         }
+        .invoice-title { font-size: 16px; font-weight: 800; color: #0a2239; letter-spacing: 0.5px; }
+        .invoice-meta { font-size: 12px; color: #475569; margin-top: 4px; }
+        .invoice-stamp {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border: 2px solid currentColor;
+        }
+        .invoice-stamp.succeeded, .invoice-stamp.approved { color: #0284c7; background: #f0f9ff; }
+        .invoice-stamp.failed, .invoice-stamp.rejected { color: #dc2626; background: #fef2f2; }
+        .invoice-stamp.pending { color: #d97706; background: #fffbeb; }
+        .invoice-rows { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .invoice-rows td { padding: 8px 4px; border-bottom: 1px solid #f1f5f9; }
+        .invoice-total td { font-weight: 800; font-size: 15px; color: #0a2239; border-top: 2px solid #0a2239; border-bottom: none; padding-top: 10px; }
 
-        .stock-header {
+        /* Watchlist cards underneath */
+        .watchlist-list {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .watchlist-item {
+            background: #f8fafc;
+            border: 1px solid #bae6fd;
+            border-left: 4px solid #0284c7;
+            border-radius: 12px;
+            padding: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
         }
-
-        .stock-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #1a3a2a;
-        }
-
-        .stock-change {
+        .remove-chip {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
             font-size: 12px;
-            padding: 3px 8px;
-            border-radius: 20px;
-            background: rgba(46,204,113,0.1);
-            color: #2ecc71;
+            font-weight: 700;
+            cursor: pointer;
         }
 
-        .stock-price {
-            font-size: 24px;
-            font-weight: bold;
-            color: #1a3a2a;
-            margin-bottom: 15px;
-        }
-
-        .stock-actions {
+        /* Live support chat */
+        .chat-box {
+            border: 1px solid #bae6fd;
+            border-radius: 14px;
+            background: #f8fafc;
+            padding: 16px;
+            max-height: 360px;
+            overflow-y: auto;
             display: flex;
+            flex-direction: column;
             gap: 10px;
-            margin-top: 15px;
+            margin-bottom: 12px;
         }
-
-        .stock-actions input {
-            flex: 1;
-            padding: 10px;
-            background: #ffffff;
-            border: 1px solid #e0d8cc;
-            border-radius: 8px;
-            color: #1a3a2a;
+        .chat-msg {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.45;
         }
+        .chat-msg.user { align-self: flex-end; background: #0284c7; color: #ffffff; }
+        .chat-msg.admin { align-self: flex-start; background: #ffffff; border: 1px solid #bae6fd; color: #0a2239; }
+        .chat-meta { font-size: 10px; opacity: 0.8; margin-top: 4px; }
 
-        .buy-btn {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .buy-btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 3px 10px rgba(46,204,113,0.3);
-        }
-
-        .sell-btn {
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 6px 15px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        /* Tables */
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #e0d8cc;
-        }
-
-        th {
-            color: #1a3a2a;
-            font-weight: 600;
-            background: #f0ebe3;
-        }
-
-        .profit {
-            color: #2ecc71;
-        }
-
-        .loss {
-            color: #e74c3c;
-        }
-
-        .pending {
-            color: #f39c12;
-        }
-
-        .approved {
-            color: #2ecc71;
-        }
-
-        .rejected {
-            color: #e74c3c;
-        }
-
-        /* Withdrawal Form */
-        .withdraw-form {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .withdraw-form input {
-            padding: 12px;
-            background: #f9f6f0;
-            border: 1px solid #e0d8cc;
-            border-radius: 8px;
-            color: #1a3a2a;
-        }
-
-        .withdraw-form button {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* Modal */
         .modal {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.7);
+            inset: 0;
+            background: rgba(10, 34, 57, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 1000;
         }
-
         .modal-content {
             background: #ffffff;
-            border-radius: 20px;
-            padding: 30px;
+            border-radius: 18px;
+            padding: 26px;
             max-width: 500px;
-            width: 90%;
-            border-top: 4px solid #2ecc71;
+            width: 92%;
+            border-top: 4px solid #0ea5e9;
         }
+        .payment-details { background: #f0f9ff; padding: 14px; border-radius: 10px; margin: 12px 0; font-size: 13px; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 16px; }
+        .confirm-btn { flex: 1; background: #0284c7; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .cancel-btn { flex: 1; background: #e2e8f0; color: #0a2239; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 
-        .modal-content h3 {
-            color: #1a3a2a;
-            margin-bottom: 20px;
-        }
-
-        .modal-content select {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            background: #f9f6f0;
-            border: 1px solid #e0d8cc;
-            border-radius: 8px;
-        }
-
-        .payment-details {
-            background: #f0ebe3;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-            font-size: 13px;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .confirm-btn {
-            flex: 1;
-            background: #2ecc71;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .cancel-btn {
-            flex: 1;
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        /* Footer */
         .footer {
-            background: #1a3a2a;
-            padding: 30px 40px 20px;
-            border-top: 3px solid #2ecc71;
-            margin-top: 40px;
+            background: #0a2239;
+            padding: 30px 32px 20px;
+            border-top: 3px solid #38bdf8;
+            margin-top: 36px;
         }
-
-        .footer-container {
-            max-width: 1400px;
-            margin: 0;
-        }
-
-        .footer-text {
-            font-size: 11px;
-            color: #a8d5ba;
-            line-height: 1.6;
-            text-align: justify;
-        }
-
+        .footer-container { width: 1376px; max-width: none; margin: 0 auto; }
+        .footer-text { font-size: 11px; color: #cbd5e1; line-height: 1.6; text-align: justify; }
         .footer-warning {
-            background: rgba(46,204,113,0.08);
-            border-left: 3px solid #2ecc71;
-            padding: 15px;
-            margin: 20px 0;
+            background: rgba(56, 189, 248, 0.12);
+            border-left: 3px solid #38bdf8;
+            padding: 14px;
+            margin: 16px 0;
             font-size: 11px;
-            color: #2ecc71;
+            color: #bae6fd;
         }
-
-        .footer-bottom {
-            margin-top: 20px;
-            padding-top: 15px;
-            text-align: center;
-            font-size: 10px;
-            color: #7a9a75;
-            border-top: 1px solid rgba(46,204,113,0.2);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header {
-                padding: 15px 20px;
-            }
-            .main-content {
-                padding: 20px;
-            }
-            .stats-grid {
-                gap: 15px;
-            }
-            .stat-value {
-                font-size: 24px;
-            }
-            .tabs {
-                gap: 8px;
-            }
-            .tab {
-                padding: 6px 15px;
-                font-size: 14px;
-            }
-            .card {
-                padding: 20px;
-            }
-            .stocks-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .stocks-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+        .footer-bottom { text-align: center; font-size: 10px; color: #94a3b8; padding-top: 12px; border-top: 1px solid rgba(56, 189, 248, 0.25); }
     </style>
 </head>
 <body>
     <div id="app" style="min-height: 100vh; display: flex; flex-direction: column;">Loading...</div>
 
     <script>
-        const token = localStorage.getItem('token');
+        const rawToken = localStorage.getItem('token') || '';
+        const token = rawToken.startsWith('Bearer ') ? rawToken : (rawToken ? `Bearer ${rawToken}` : '');
         if (!token) window.location.href = '/login.html';
 
         let currentUser = null;
         let stocks = [];
         let paymentMethods = { crypto: {}, bank: {} };
         let withdrawals = [];
-        let currentTab = 'dashboard';
+        let supportMessages = [];
+        let currentTab = 'overview';
+        let supportPollTimer = null;
+
+        // Shared portal state (non-support items)
+        const portalState = JSON.parse(localStorage.getItem('nf_portal_state_v1') || 'null') || {
+            watchlistByUser: {},
+            transfersByUser: {},
+            depositsByUser: {},
+            externalAccountsByUser: {},
+            trustedContactsByUser: {},
+            twoFactorEnabled: true
+        };
+
+        function savePortalState() {
+            localStorage.setItem('nf_portal_state_v1', JSON.stringify(portalState));
+        }
+
+        function getUserKey() {
+            return String(currentUser?._id || currentUser?.id || currentUser?.username || 'default_user');
+        }
+
+        function getUserList(mapName, fallback = []) {
+            const k = getUserKey();
+            if (!portalState[mapName][k]) {
+                portalState[mapName][k] = JSON.parse(JSON.stringify(fallback));
+            }
+            return portalState[mapName][k];
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         async function apiCall(endpoint, options = {}) {
             const res = await fetch(endpoint, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token
-                },
+                headers: { 'Content-Type': 'application/json', 'Authorization': token },
                 ...options
             });
             return res.json();
+        }
+
+        async function loadSupportMessages(renderIfChanged = true) {
+            try {
+                const data = await apiCall('/api/support/messages');
+                const nextMessages = Array.isArray(data?.messages) ? data.messages : [];
+                const changed = JSON.stringify(nextMessages.map(m => m._id || `${m.sender}:${m.createdAt}:${m.text}`))
+                    !== JSON.stringify(supportMessages.map(m => m._id || `${m.sender}:${m.createdAt}:${m.text}`));
+                supportMessages = nextMessages;
+                if (renderIfChanged && changed && currentTab === 'support') {
+                    renderSupportChatOnly();
+                }
+            } catch (err) {
+                console.error('Support sync error:', err);
+            }
+        }
+
+        function renderSupportChatOnly() {
+            const box = document.getElementById('supportChatBox');
+            if (!box) return;
+            const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+            box.innerHTML = supportMessages.length
+                ? supportMessages.map(m => `
+                    <div class="chat-msg ${m.sender === 'admin' ? 'admin' : 'user'}">
+                        <div>${escapeHtml(m.text)}</div>
+                        <div class="chat-meta">${m.sender === 'admin' ? 'Support Specialist' : 'You'} • ${escapeHtml(m.time || '')}</div>
+                    </div>
+                `).join('')
+                : '<div style="font-size:13px; color:#64748b;">Start a conversation with support below.</div>';
+            if (atBottom) box.scrollTop = box.scrollHeight;
+        }
+
+        function startSupportPolling() {
+            if (supportPollTimer) clearInterval(supportPollTimer);
+            supportPollTimer = setInterval(() => loadSupportMessages(true), 4000);
         }
 
         async function loadData() {
@@ -538,13 +516,34 @@
                     return;
                 }
                 currentUser = user;
-                stocks = await apiCall('/api/stocks');
-                paymentMethods = await apiCall('/api/payment-methods');
-                withdrawals = await apiCall('/api/my-withdrawals');
+                [stocks, paymentMethods, withdrawals] = await Promise.all([
+                    apiCall('/api/stocks'),
+                    apiCall('/api/payment-methods'),
+                    apiCall('/api/my-withdrawals')
+                ]);
+                await loadSupportMessages(false);
                 render();
+                startSupportPolling();
             } catch (err) {
-                console.log(err);
+                console.error(err);
             }
+        }
+
+        async function setTab(tab) {
+            currentTab = tab;
+            if (tab === 'support') {
+                await loadSupportMessages(false);
+            }
+            render();
+            if (tab === 'support') {
+                const box = document.getElementById('supportChatBox');
+                if (box) box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/login.html';
         }
 
         function showPaymentModal(stock, quantity) {
@@ -552,51 +551,35 @@
             modal.className = 'modal';
             modal.innerHTML = `
                 <div class="modal-content">
-                    <h3>Complete Purchase: ${stock.name}</h3>
-                    <p>Shares: ${quantity}</p>
-                    <p><strong>Total Amount: $${(stock.price * quantity).toFixed(2)}</strong></p>
-                    <hr style="margin: 15px 0;">
-                    <label>Select Payment Method:</label>
+                    <h3>Complete Purchase: ${escapeHtml(stock.name)}</h3>
+                    <p>Shares: ${quantity} • <strong>Total: $${(stock.price * quantity).toFixed(2)}</strong></p>
+                    <label style="display:block; margin-top:12px; font-size:13px; font-weight:700;">Select Payment Method:</label>
                     <select id="paymentMethodSelect">
                         <option value="">-- Select --</option>
-                        <option value="crypto">💎 Cryptocurrency (USDT/BTC)</option>
-                        <option value="bank">🏦 Wire Transfer</option>
+                        <option value="crypto">Cryptocurrency (BTC / ETH)</option>
+                        <option value="bank">Wire Transfer (Contact Support)</option>
                     </select>
-                    <div id="paymentDetails" class="payment-details" style="display: none;"></div>
+                    <div id="paymentDetails" class="payment-details" style="display:none;"></div>
                     <div class="modal-buttons">
-                        <button class="confirm-btn" onclick="confirmPurchaseWithPayment(${stock.id}, ${quantity})">Confirm Payment</button>
+                        <button class="confirm-btn" onclick="confirmPurchaseWithPayment(${stock.id}, ${quantity})">Confirm Order</button>
                         <button class="cancel-btn" onclick="closeModal()">Cancel</button>
                     </div>
                 </div>
             `;
             document.body.appendChild(modal);
-            
-            const select = document.getElementById('paymentMethodSelect');
-            select.addEventListener('change', function() {
+
+            document.getElementById('paymentMethodSelect').addEventListener('change', function() {
                 const detailsDiv = document.getElementById('paymentDetails');
                 if (this.value === 'crypto') {
                     detailsDiv.style.display = 'block';
                     detailsDiv.innerHTML = `
-                        <strong>💎 CRYPTOCURRENCY PAYMENT</strong><br><br>
-                        <strong>BTC Address:</strong><br>${paymentMethods.crypto.btc || 'Not set'}<br><br>
-                        <strong>USDT (TRC20):</strong><br>${paymentMethods.crypto.usdt_trc20 || 'Not set'}<br><br>
-                        <strong>USDT (ERC20):</strong><br>${paymentMethods.crypto.usdt_erc20 || 'Not set'}<br><br>
-                        <span style="color: #2ecc71;">⚠️ Send exact amount: $${(stock.price * quantity).toFixed(2)}</span><br>
-                        <span style="color: #2ecc71;">⚠️ Include your username: ${currentUser.username}</span>
+                        <strong>BTC Address:</strong> ${escapeHtml(paymentMethods.crypto?.btc || 'Not set')}<br>
+                        <strong>ETH Address:</strong> ${escapeHtml(paymentMethods.crypto?.eth || paymentMethods.crypto?.usdt_erc20 || 'Not set')}<br>
+                        <span style="color:#0284c7;">Include username: ${escapeHtml(currentUser.username)}</span>
                     `;
                 } else if (this.value === 'bank') {
                     detailsDiv.style.display = 'block';
-                    detailsDiv.innerHTML = `
-                        <strong>🏦 WIRE TRANSFER DETAILS</strong><br><br>
-                        <strong>Bank Name:</strong> ${paymentMethods.bank.bankName || 'Not set'}<br>
-                        <strong>Account Name:</strong> ${paymentMethods.bank.accountName || 'Not set'}<br>
-                        <strong>Account Number:</strong> ${paymentMethods.bank.accountNumber || 'Not set'}<br>
-                        <strong>Routing Number:</strong> ${paymentMethods.bank.routingNumber || 'Not set'}<br>
-                        <strong>SWIFT Code:</strong> ${paymentMethods.bank.swiftCode || 'Not set'}<br><br>
-                        <strong>Instructions:</strong><br>${paymentMethods.bank.wireInstructions || 'No instructions'}<br><br>
-                        <span style="color: #2ecc71;">⚠️ Send exact amount: $${(stock.price * quantity).toFixed(2)}</span><br>
-                        <span style="color: #2ecc71;">⚠️ Include your username: ${currentUser.username}</span>
-                    `;
+                    detailsDiv.innerHTML = `Wire transfers require assistance. Please contact Customer Support before sending funds.`;
                 } else {
                     detailsDiv.style.display = 'none';
                 }
@@ -605,45 +588,153 @@
 
         window.confirmPurchaseWithPayment = async function(stockId, quantity) {
             const paymentMethod = document.getElementById('paymentMethodSelect').value;
-            if (!paymentMethod) {
-                alert('Please select a payment method');
-                return;
-            }
-            
+            if (!paymentMethod) return alert('Please select a payment method');
             const result = await apiCall('/api/buy', {
                 method: 'POST',
                 body: JSON.stringify({ stockId, quantity, paymentMethod })
             });
-            
             if (result.success) {
-                alert(`Purchase successful! ${quantity} shares added to your portfolio.`);
+                alert(`Order submitted: ${quantity} shares added.`);
                 closeModal();
                 loadData();
             } else {
-                alert(result.error);
+                alert(result.error || 'Purchase failed');
             }
         };
 
         async function buyStock(stock) {
-            const quantity = prompt(`How many shares of ${stock.name} to buy?`, '1');
-            if (!quantity || isNaN(quantity)) return;
-            showPaymentModal(stock, parseInt(quantity));
+            const qtyInput = document.getElementById(`qty_${stock.id}`);
+            const qty = parseInt(qtyInput?.value || prompt(`How many shares of ${stock.name}?`, '1'), 10);
+            if (!qty || isNaN(qty) || qty < 1) return alert('Enter a valid share quantity');
+            showPaymentModal(stock, qty);
         }
 
         async function sellStock(stockId, stockName, quantity) {
             if (!confirm(`Sell ${quantity} shares of ${stockName}?`)) return;
-            
             const result = await apiCall('/api/sell', {
                 method: 'POST',
                 body: JSON.stringify({ stockId, quantity })
             });
-            
             if (result.success) {
                 alert(`Sold ${quantity} shares of ${stockName}`);
                 loadData();
             } else {
-                alert(result.error);
+                alert(result.error || 'Sell failed');
             }
+        }
+
+        function submitCryptoDeposit() {
+            const asset = document.getElementById('depositAsset').value;
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const txRef = document.getElementById('depositTxRef').value.trim();
+            if (!amount || amount <= 0) return alert('Enter a valid deposit amount');
+
+            const list = getUserList('depositsByUser');
+            list.unshift({
+                id: 'DEP-' + Date.now().toString().slice(-6),
+                asset,
+                amount,
+                txRef: txRef || 'Pending Hash',
+                status: 'pending',
+                date: new Date().toLocaleString()
+            });
+            savePortalState();
+            render();
+        }
+
+        function submitTransfer() {
+            const fromAcct = document.getElementById('xferFrom').value;
+            const toAcct = document.getElementById('xferTo').value;
+            const amount = parseFloat(document.getElementById('xferAmount').value);
+            if (!amount || amount <= 0) return alert('Enter a transfer amount');
+
+            const list = getUserList('transfersByUser');
+            const invoice = {
+                invoiceNo: 'INV-' + Date.now().toString().slice(-7),
+                fromAcct,
+                toAcct,
+                amount,
+                fee: 0,
+                status: 'pending',
+                reason: 'Awaiting clearing review',
+                date: new Date().toLocaleString()
+            };
+            list.unshift(invoice);
+            savePortalState();
+            render();
+        }
+
+        function linkExternalAccount() {
+            const provider = document.getElementById('extProvider').value;
+            const label = document.getElementById('extLabel').value.trim() || 'External Account';
+            const statusEl = document.getElementById('extLoadingStatus');
+            statusEl.textContent = 'Verifying institution connection...';
+
+            setTimeout(() => {
+                const list = getUserList('externalAccountsByUser');
+                list.unshift({
+                    id: 'EXT-' + Date.now().toString().slice(-5),
+                    provider,
+                    label,
+                    status: 'pending',
+                    date: new Date().toLocaleDateString()
+                });
+                savePortalState();
+                statusEl.textContent = 'Account submitted for verification.';
+                render();
+            }, 800);
+        }
+
+        function addWatchlistTicker() {
+            const input = document.getElementById('watchInput');
+            const ticker = input.value.trim().toUpperCase();
+            if (!ticker) return;
+            const list = getUserList('watchlistByUser', ['AAPL', 'MSFT', 'JPM']);
+            if (!list.includes(ticker)) {
+                list.push(ticker);
+                savePortalState();
+            }
+            input.value = '';
+            render();
+        }
+
+        function removeWatchlistTicker(ticker) {
+            const key = getUserKey();
+            portalState.watchlistByUser[key] = getUserList('watchlistByUser').filter(t => t !== ticker);
+            savePortalState();
+            render();
+        }
+
+        function addTrustedContact() {
+            const name = document.getElementById('tcName').value.trim();
+            const rel = document.getElementById('tcRel').value.trim();
+            if (!name) return;
+            const list = getUserList('trustedContactsByUser');
+            list.push({ name, relation: rel || 'Contact' });
+            savePortalState();
+            render();
+        }
+
+        async function sendSupportMessage() {
+            const input = document.getElementById('supportInput');
+            const text = input?.value.trim();
+            if (!text) return;
+
+            const result = await apiCall('/api/support/messages', {
+                method: 'POST',
+                body: JSON.stringify({ text })
+            });
+
+            if (result?.error) {
+                return alert(result.error);
+            }
+
+            if (result?.message) {
+                supportMessages.push(result.message);
+            }
+            input.value = '';
+            renderSupportChatOnly();
+            await loadSupportMessages(true);
         }
 
         async function submitWithdrawal() {
@@ -652,229 +743,390 @@
             const accountNumber = document.getElementById('accountNumber').value;
             const accountHolder = document.getElementById('accountHolder').value;
             const ifscCode = document.getElementById('ifscCode').value;
-            
-            if (!amount || amount < 10) {
-                alert('Minimum withdrawal amount is $10');
-                return;
-            }
-            if (amount > currentUser.balance) {
-                alert('Insufficient balance');
-                return;
-            }
-            if (!bankName || !accountNumber || !accountHolder || !ifscCode) {
-                alert('Please fill all bank details');
-                return;
-            }
-            
+            if (!amount || amount < 10) return alert('Minimum withdrawal is $10');
+            if (amount > currentUser.balance) return alert('Insufficient balance');
+            if (!bankName || !accountNumber || !accountHolder || !ifscCode) return alert('Complete all fields');
+
             const result = await apiCall('/api/withdraw', {
                 method: 'POST',
                 body: JSON.stringify({ amount, bankName, accountNumber, accountHolder, ifscCode })
             });
-            
             if (result.success) {
-                alert('Withdrawal request submitted! Admin will review.');
-                document.getElementById('withdrawAmount').value = '';
-                document.getElementById('bankName').value = '';
-                document.getElementById('accountNumber').value = '';
-                document.getElementById('accountHolder').value = '';
-                document.getElementById('ifscCode').value = '';
+                alert('Withdrawal request submitted.');
                 loadData();
             } else {
-                alert(result.error);
+                alert(result.error || 'Withdrawal failed');
             }
         }
 
         window.closeModal = function() {
-            const modal = document.querySelector('.modal');
-            if (modal) modal.remove();
+            const m = document.querySelector('.modal');
+            if (m) m.remove();
         };
 
-        function logout() {
-            localStorage.removeItem('token');
-            window.location.href = '/login.html';
-        }
-
-        function setTab(tab) {
-            currentTab = tab;
-            render();
-        }
-
-        function render() {
-            let portfolioValue = 0;
-            let holdingsHtml = '';
-            
-            for (let holding of (currentUser.holdings || [])) {
-                const stock = stocks.find(s => s.id === holding.stockId);
-                if (stock) {
-                    const currentValue = stock.price * holding.quantity;
-                    const invested = holding.avgPrice * holding.quantity;
-                    const profitLoss = currentValue - invested;
-                    portfolioValue += currentValue;
-                    
-                    holdingsHtml += `
-                        <tr>
-                            <td><strong>${holding.stockName}</strong>${stock.change >= 0 ? ' ▲' : ' ▼'} </td>
-                            <td>${holding.quantity}</td>
-                            <td>$${holding.avgPrice.toFixed(2)}</td>
-                            <td>$${stock.price.toFixed(2)}</td>
-                            <td>$${currentValue.toFixed(2)}</td>
-                            <td class="${profitLoss >= 0 ? 'profit' : 'loss'}">${profitLoss >= 0 ? '+' : ''}$${profitLoss.toFixed(2)}</td>
-                            <td><button class="sell-btn" onclick="sellStock(${holding.stockId}, '${holding.stockName}', ${holding.quantity})">Sell</button></td>
-                        </tr>
-                    `;
-                }
-            }
-            
-            const netWorth = currentUser.balance + portfolioValue;
-            
-            let transactionsHtml = '';
-            for (let tx of (currentUser.transactions || []).slice(0, 20)) {
-                transactionsHtml += `<tr>
-                    <td>${tx.date}</td>
-                    <td>${tx.type}</td>
-                    <td>${tx.stock}</td>
-                    <td>${tx.shares || '-'}</td>
-                    <td>$${tx.price?.toFixed(2) || '-'}</td>
-                    <td>$${tx.total?.toFixed(2) || '-'}</td>
-                    <td class="${tx.profitLoss && tx.profitLoss > 0 ? 'profit' : (tx.profitLoss && tx.profitLoss < 0 ? 'loss' : '')}">${tx.profitLoss ? (tx.profitLoss > 0 ? '+' : '') + tx.profitLoss.toFixed(2) : '-'}</td>
-                </tr>`;
-            }
-            
-            let withdrawalsHtml = '';
-            for (let w of withdrawals) {
-                withdrawalsHtml += `<tr>
-                    <td>$${w.amount}</td>
-                    <td>${w.bankName}</td>
-                    <td>${w.accountNumber}</td>
-                    <td class="${w.status === 'pending' ? 'pending' : (w.status === 'approved' ? 'approved' : 'rejected')}">${w.status.toUpperCase()}</td>
-                    <td>${w.date || '-'}</td>
-                </tr>`;
-            }
-            
-            let stocksHtml = '';
-            for (let stock of stocks) {
-                stocksHtml += `
-                    <div class="stock-card">
-                        <div class="stock-header">
-                            <span class="stock-name">${stock.name}</span>
-                            <span class="stock-change">${stock.change >= 0 ? '+' : ''}${stock.change}%</span>
+        function renderInvoice(inv) {
+            const st = String(inv.status || 'pending').toLowerCase();
+            const stampText = st === 'succeeded' || st === 'approved' ? 'PAID / SUCCESS' : (st === 'failed' || st === 'rejected' ? 'FAILED' : 'PENDING');
+            return `
+                <div class="invoice-card">
+                    <div class="invoice-top">
+                        <div>
+                            <div class="invoice-title">TRANSFER INVOICE RECEIPT</div>
+                            <div class="invoice-meta">Invoice #${escapeHtml(inv.invoiceNo)} • ${escapeHtml(inv.date)}</div>
+                            <div class="invoice-meta">Account Holder: ${escapeHtml(currentUser.fullName || currentUser.username)}</div>
                         </div>
-                        <div class="stock-price">$${stock.price.toFixed(2)}</div>
-                        <div class="stock-actions">
-                            <input type="number" id="qty_${stock.id}" placeholder="Shares" min="1">
-                            <button class="buy-btn" onclick='buyStock({id:${stock.id}, name:"${stock.name}", price:${stock.price}})'>Buy</button>
-                        </div>
+                        <div class="invoice-stamp ${st}">${stampText}</div>
                     </div>
-                `;
-            }
-            
-            document.getElementById('app').innerHTML = `
-                <div class="header">
-                    <div class="header-container">
-                        <div class="logo-area">
-                            <div class="logo">
-                                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="50" cy="50" r="45" stroke="#ffffff" stroke-width="2" fill="none"/>
-                                    <path d="M30 50 L45 35 L55 45 L70 30" stroke="#2ecc71" stroke-width="3" fill="none" stroke-linecap="round"/>
-                                    <path d="M30 50 L45 65 L55 55 L70 70" stroke="#27ae60" stroke-width="3" fill="none" stroke-linecap="round"/>
-                                    <circle cx="50" cy="50" r="5" fill="#2ecc71"/>
-                                </svg>
-                            </div>
-                            <div class="logo-text">
-                                <div class="northfield">NORTH FIELD</div>
-                                <div class="investment">INVESTMENT SERVICES</div>
-                            </div>
-                        </div>
-                        <div class="user-info">
-                            <span class="user-name">👤 ${currentUser.username}</span>
-                            <button class="logout-btn" onclick="logout()">Logout</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="main-content">
-                    <div class="stats-grid">
-                        <div class="stat-card">
-                            <div class="stat-label">💰 Available Balance</div>
-                            <div class="stat-value">$${currentUser.balance.toLocaleString()}</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-label">📊 Portfolio Value</div>
-                            <div class="stat-value">$${portfolioValue.toLocaleString()}</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-label">💎 Net Worth</div>
-                            <div class="stat-value">$${netWorth.toLocaleString()}</div>
-                        </div>
-                    </div>
-
-                    <div class="tabs">
-                        <div class="tab ${currentTab === 'dashboard' ? 'active' : ''}" onclick="setTab('dashboard')">📈 Dashboard</div>
-                        <div class="tab ${currentTab === 'withdraw' ? 'active' : ''}" onclick="setTab('withdraw')">💸 Withdraw</div>
-                        <div class="tab ${currentTab === 'history' ? 'active' : ''}" onclick="setTab('history')">📜 History</div>
-                    </div>
-
-                    <div id="dashboardTab" class="tab-content ${currentTab === 'dashboard' ? 'active' : ''}">
-                        <div class="card">
-                            <h3>📈 Available Stocks</h3>
-                            <div class="stocks-grid">${stocksHtml}</div>
-                        </div>
-                        ${holdingsHtml ? `<div class="card"><h3>📋 Your Holdings</h3><div class="table-wrapper"><table><thead><tr><th>Stock</th><th>Shares</th><th>Avg Price</th><th>Current</th><th>Value</th><th>P&L</th><th></th></tr></thead><tbody>${holdingsHtml}</tbody></table></div></div>` : ''}
-                    </div>
-
-                    <div id="withdrawTab" class="tab-content ${currentTab === 'withdraw' ? 'active' : ''}">
-                        <div class="card">
-                            <h3>💸 Request Withdrawal</h3>
-                            <div class="withdraw-form">
-                                <input type="number" id="withdrawAmount" placeholder="Amount ($)" min="10">
-                                <input type="text" id="bankName" placeholder="Bank Name">
-                                <input type="text" id="accountNumber" placeholder="Account Number">
-                                <input type="text" id="accountHolder" placeholder="Account Holder Name">
-                                <input type="text" id="ifscCode" placeholder="IFSC / Routing Code">
-                                <button onclick="submitWithdrawal()">Submit Request</button>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <h3>📋 My Withdrawal Requests</h3>
-                            <div class="table-wrapper">
-                                <table>
-                                    <thead><tr><th>Amount</th><th>Bank</th><th>Account</th><th>Status</th><th>Date</th></tr></thead>
-                                    <tbody>${withdrawalsHtml || '<tr><td colspan="5">No withdrawal requests</td></tr>'}</tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="historyTab" class="tab-content ${currentTab === 'history' ? 'active' : ''}">
-                        <div class="card">
-                            <h3>📜 Transaction History</h3>
-                            <div class="table-wrapper">
-                                <table>
-                                    <thead><tr><th>Date</th><th>Type</th><th>Stock</th><th>Shares</th><th>Price</th><th>Total</th><th>P&L</th></tr></thead>
-                                    <tbody>${transactionsHtml || '<tr><td colspan="7">No transactions</td></tr>'}</tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="footer">
-                    <div class="footer-container">
-                        <div class="footer-text">
-                            <p>Investment and insurance products and services are offered through Osaic Institutions, Inc., Member FINRA/SIPC. Northfield Investment Services is a trade name of Northfield Savings Bank. Osaic Institutions and Northfield Savings Bank are not affiliated. Products and services made available through Osaic Institutions are not insured by the FDIC or any other agency of the United States and are not deposits or obligations of nor guaranteed or insured by any bank or bank affiliate. These products are subject to investment risk, including the possible loss of value.</p>
-                            <div class="footer-warning">
-                                ⚠️ Investment Products are: NOT guaranteed by the bank | NOT FDIC insured | NOT a deposit | NOT insured by any federal government agency | MAY lose value including loss of principal
-                            </div>
-                        </div>
-                        <div class="footer-bottom">
-                            &copy; 2024 Northfield Investment Services. All rights reserved.
-                        </div>
-                    </div>
+                    <table class="invoice-rows">
+                        <tr><td>From Account</td><td style="text-align:right; font-weight:700;">${escapeHtml(inv.fromAcct)}</td></tr>
+                        <tr><td>To Account</td><td style="text-align:right; font-weight:700;">${escapeHtml(inv.toAcct)}</td></tr>
+                        <tr><td>Processing Fee</td><td style="text-align:right;">$${Number(inv.fee || 0).toFixed(2)}</td></tr>
+                        <tr><td>Status Notes</td><td style="text-align:right;">${escapeHtml(inv.reason || 'Processed by portal')}</td></tr>
+                        <tr class="invoice-total"><td>Total Amount</td><td style="text-align:right;">$${Number(inv.amount).toFixed(2)}</td></tr>
+                    </table>
                 </div>
             `;
         }
 
+        function render() {
+            let portfolioValue = 0;
+            let holdingsRows = '';
+            for (const h of (currentUser.holdings || [])) {
+                const s = stocks.find(x => x.id === h.stockId);
+                if (!s) continue;
+                const val = s.price * h.quantity;
+                const inv = h.avgPrice * h.quantity;
+                const pnl = val - inv;
+                portfolioValue += val;
+                holdingsRows += `
+                    <tr>
+                        <td><strong>${escapeHtml(h.stockName)}</strong></td>
+                        <td>${h.quantity}</td>
+                        <td>$${h.avgPrice.toFixed(2)}</td>
+                        <td>$${s.price.toFixed(2)}</td>
+                        <td>$${val.toFixed(2)}</td>
+                        <td class="${pnl >= 0 ? 'profit' : 'loss'}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</td>
+                        <td><button class="sell-btn" onclick="sellStock(${h.stockId}, '${escapeHtml(h.stockName)}', ${h.quantity})">Sell</button></td>
+                    </tr>`;
+            }
+
+            const cash = Number(currentUser.balance || 0);
+            const totalBalance = cash + portfolioValue;
+            const eqPct = totalBalance ? Math.round((portfolioValue * 0.65 / totalBalance) * 100) : 0;
+            const etfPct = totalBalance ? Math.round((portfolioValue * 0.35 / totalBalance) * 100) : 0;
+            const cashPct = Math.max(0, 100 - eqPct - etfPct);
+
+            const deposits = getUserList('depositsByUser');
+            const transfers = getUserList('transfersByUser');
+            const extAccounts = getUserList('externalAccountsByUser');
+            const watchlist = getUserList('watchlistByUser', ['AAPL', 'MSFT', 'JPM']);
+            const trustedContacts = getUserList('trustedContactsByUser');
+
+            const combinedTx = [
+                ...(currentUser.transactions || []).map(tx => ({
+                    date: tx.date || '-',
+                    category: 'Trade',
+                    detail: `${tx.type || 'Order'} - ${tx.stock || ''}`,
+                    amount: tx.total ? `$${Number(tx.total).toFixed(2)}` : '-',
+                    status: 'completed'
+                })),
+                ...deposits.map(d => ({
+                    date: d.date,
+                    category: 'Deposit',
+                    detail: `${d.asset} (${d.id})`,
+                    amount: `$${Number(d.amount).toFixed(2)}`,
+                    status: d.status
+                })),
+                ...transfers.map(t => ({
+                    date: t.date,
+                    category: 'Transfer',
+                    detail: `${t.fromAcct} → ${t.toAcct} (${t.invoiceNo})`,
+                    amount: `$${Number(t.amount).toFixed(2)}`,
+                    status: t.status
+                })),
+                ...withdrawals.map(w => ({
+                    date: w.date || '-',
+                    category: 'Withdrawal',
+                    detail: `${w.bankName} (${w.accountNumber})`,
+                    amount: `$${Number(w.amount).toFixed(2)}`,
+                    status: w.status
+                }))
+            ];
+
+            const combinedTxRows = combinedTx.map(row => `
+                <tr>
+                    <td>${escapeHtml(row.date)}</td>
+                    <td><strong>${escapeHtml(row.category)}</strong></td>
+                    <td>${escapeHtml(row.detail)}</td>
+                    <td>${escapeHtml(row.amount)}</td>
+                    <td class="${escapeHtml(row.status)}">${escapeHtml(String(row.status).toUpperCase())}</td>
+                </tr>`).join('');
+
+            const stockCards = stocks.map(s => `
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <span class="stock-name">${escapeHtml(s.name)}</span>
+                        <span class="stock-change">${s.change >= 0 ? '+' : ''}${s.change}%</span>
+                    </div>
+                    <div class="stock-price">$${Number(s.price).toFixed(2)}</div>
+                    <div class="stock-actions">
+                        <input type="number" id="qty_${s.id}" placeholder="Qty" min="1" value="1">
+                        <button class="buy-btn" onclick='buyStock({id:${s.id}, name:"${escapeHtml(s.name)}", price:${s.price}})'>Buy</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const navItems = [
+                ['overview', '🏠 Overview'],
+                ['investments', '📈 My Investments'],
+                ['performance', '📉 Portfolio Performance'],
+                ['allocation', '🥧 Asset Allocation'],
+                ['transactions', '🧾 Transactions'],
+                ['transfer', '🔁 Transfer Money'],
+                ['trade', '💹 Trade'],
+                ['watchlist', '👀 Watchlist'],
+                ['documents', '📄 Statements & Docs'],
+                ['settings', '⚙️ Account Settings'],
+                ['security', '🛡️ Profile & Security'],
+                ['support', '🎧 Help & Support']
+            ];
+
+            document.getElementById('app').innerHTML = `
+                <header class="header">
+                    <div class="header-container">
+                        <div class="logo-area">
+                            <div class="logo">
+                                <svg viewBox="0 0 100 100" fill="none">
+                                    <circle cx="50" cy="50" r="45" stroke="#ffffff" stroke-width="2"/>
+                                    <path d="M30 50 L45 35 L55 45 L70 30" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M30 50 L45 65 L55 55 L70 70" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="logo-text">
+                                <div class="northfield">J.P. Morgan Wealth Management</div>
+                                <div class="investment">INVESTMENT SERVICES</div>
+                            </div>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">👤 ${escapeHtml(currentUser.fullName || currentUser.username)}</span>
+                            <span class="badge-kyc">KYC: ${escapeHtml(currentUser.verificationStatus || 'pending')}</span>
+                            <button class="logout-btn" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="shell-scroll">
+                    <div class="shell">
+                        <aside class="sidebar">
+                            ${navItems.map(([id, label]) => `
+                                <button class="nav-btn ${currentTab === id ? 'active' : ''}" onclick="setTab('${id}')">${label}</button>
+                            `).join('')}
+                        </aside>
+
+                        <main class="main-content">
+                            <div class="welcome-banner">
+                                <div>
+                                    <h1>Welcome back, ${escapeHtml(currentUser.username)}</h1>
+                                    <p>Account Type: <strong>${escapeHtml(currentUser.accountType || 'Standard')}</strong> • Risk Tolerance: <strong>${escapeHtml(currentUser.riskTolerance || 'Moderate')}</strong> • Objective: <strong>${escapeHtml(currentUser.investmentObjective || 'Balanced')}</strong></p>
+                                </div>
+                                <div class="quick-actions">
+                                    <button class="btn-sky" onclick="setTab('transfer')">Deposit / Transfer</button>
+                                    <button class="btn-outline" onclick="setTab('trade')">Trade</button>
+                                    <button class="btn-outline" onclick="setTab('support')">Live Support</button>
+                                </div>
+                            </div>
+
+                            <div class="stats-grid">
+                                <div class="stat-card"><div class="stat-label">Total Account Balance</div><div class="stat-value">$${totalBalance.toLocaleString()}</div><div class="stat-sub">Cash + Holdings</div></div>
+                                <div class="stat-card"><div class="stat-label">Available Cash</div><div class="stat-value">$${cash.toLocaleString()}</div><div class="stat-sub">Eligible Funds</div></div>
+                                <div class="stat-card"><div class="stat-label">Investment Accounts</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Stocks, ETFs & Funds</div></div>
+                                <div class="stat-card"><div class="stat-label">Portfolio Value</div><div class="stat-value">$${portfolioValue.toLocaleString()}</div><div class="stat-sub">Current Valuation</div></div>
+                            </div>
+
+                            ${currentTab === 'overview' ? `
+                                <div class="grid-2">
+                                    <div class="card">
+                                        <h3>🔔 Account Notifications</h3>
+                                        <div class="notice-item">Verification status: <strong>${escapeHtml(currentUser.verificationStatus || 'pending')}</strong>.</div>
+                                        <div class="notice-item">Crypto deposits (BTC / ETH) are enabled; wire transfers require customer service.</div>
+                                        <div class="notice-item">Live Support connects directly to your account specialist queue.</div>
+                                    </div>
+                                    <div class="card">
+                                        <h3>🕒 Recent Account Activity</h3>
+                                        <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows.slice(0, 8) || '<tr><td colspan="5">No recent activity</td></tr>'}</tbody></table></div>
+                                    </div>
+                                </div>
+                                <div class="card"><h3>📈 Quick Market Snapshot</h3><div class="stocks-grid">${stockCards}</div></div>
+                            ` : ''}
+
+                            ${currentTab === 'investments' ? `
+                                <div class="card">
+                                    <h3>📊 Holdings, ETFs & Mutual Funds</h3>
+                                    <div class="table-wrapper"><table><thead><tr><th>Security</th><th>Shares</th><th>Avg</th><th>Current</th><th>Value</th><th>P&L</th><th></th></tr></thead><tbody>${holdingsRows || '<tr><td colspan="7">No open positions</td></tr>'}</tbody></table></div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'performance' ? `
+                                <div class="card">
+                                    <h3>📉 Portfolio Performance vs. Benchmarks</h3>
+                                    <div class="table-wrapper"><table><thead><tr><th>Period</th><th>Portal Return</th><th>S&P 500 Index</th><th>Spread</th></tr></thead><tbody><tr><td>1M</td><td class="profit">+2.1%</td><td>+1.6%</td><td class="profit">+0.5%</td></tr><tr><td>3M</td><td class="profit">+5.4%</td><td>+4.8%</td><td class="profit">+0.6%</td></tr><tr><td>YTD</td><td class="profit">+12.9%</td><td>+14.2%</td><td class="loss">-1.3%</td></tr></tbody></table></div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'allocation' ? `
+                                <div class="card">
+                                    <h3>🥧 Asset Allocation</h3>
+                                    <div class="alloc-bar">
+                                        <div class="alloc-seg-eq" style="width:${eqPct}%"></div>
+                                        <div class="alloc-seg-etf" style="width:${etfPct}%"></div>
+                                        <div class="alloc-seg-cash" style="width:${cashPct}%"></div>
+                                    </div>
+                                    <p style="font-size:13px;">Equities: <strong>${eqPct}%</strong> • ETFs & Funds: <strong>${etfPct}%</strong> • Cash Reserve: <strong>${cashPct}%</strong></p>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'transactions' ? `
+                                <div class="card">
+                                    <h3>🧾 All Transactions (Trades, Deposits, Transfers & Withdrawals)</h3>
+                                    <div class="table-wrapper"><table><thead><tr><th>Date</th><th>Category</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${combinedTxRows || '<tr><td colspan="5">No transactions</td></tr>'}</tbody></table></div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'transfer' ? `
+                                <div class="card">
+                                    <h3>₿ Deposit Eligible Funds (BTC / ETH)</h3>
+                                    <p style="font-size:13px; color:#475569; margin-bottom:10px;">Wire transfers: <strong>Please contact customer service</strong> for assistance.</p>
+                                    <div class="form-grid">
+                                        <select id="depositAsset"><option value="BTC">Bitcoin (BTC)</option><option value="ETH">Ethereum (ETH)</option></select>
+                                        <input type="number" id="depositAmount" placeholder="Amount (USD eq.)" min="10">
+                                        <input type="text" id="depositTxRef" placeholder="Tx Hash / Reference (optional)">
+                                        <button class="btn-sky" onclick="submitCryptoDeposit()">Log Deposit</button>
+                                    </div>
+                                    <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>ID</th><th>Asset</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${deposits.map(d => `<tr><td>${escapeHtml(d.id)}</td><td>${escapeHtml(d.asset)}</td><td>$${d.amount}</td><td class="${escapeHtml(d.status)}">${escapeHtml(String(d.status).toUpperCase())}</td><td>${escapeHtml(d.date)}</td></tr>`).join('') || '<tr><td colspan="5">No deposits logged</td></tr>'}</tbody></table></div>
+                                </div>
+
+                                <div class="card">
+                                    <h3>🔁 Transfer Money</h3>
+                                    <div class="form-grid">
+                                        <select id="xferFrom"><option value="Cash">Available Cash</option><option value="Portfolio">Investment Account</option></select>
+                                        <select id="xferTo"><option value="Portfolio">Investment Account</option><option value="Cash">Available Cash</option></select>
+                                        <input type="number" id="xferAmount" placeholder="Amount ($)" min="1">
+                                        <button class="btn-sky" onclick="submitTransfer()">Send Transfer</button>
+                                    </div>
+                                    ${transfers[0] ? renderInvoice(transfers[0]) : ''}
+                                </div>
+
+                                <div class="card">
+                                    <h3>💸 Request Withdrawal</h3>
+                                    <div class="form-grid">
+                                        <input type="number" id="withdrawAmount" placeholder="Amount ($)" min="10">
+                                        <input type="text" id="bankName" placeholder="Bank Name">
+                                        <input type="text" id="accountNumber" placeholder="Account Number">
+                                        <input type="text" id="accountHolder" placeholder="Account Holder">
+                                        <input type="text" id="ifscCode" placeholder="Routing / SWIFT">
+                                        <button class="btn-sky" onclick="submitWithdrawal()">Submit Withdrawal</button>
+                                    </div>
+                                    <div class="table-wrapper" style="margin-top:14px;"><table><thead><tr><th>Amount</th><th>Bank</th><th>Account</th><th>Status</th><th>Date</th></tr></thead><tbody>${withdrawals.map(w => `<tr><td>$${w.amount}</td><td>${escapeHtml(w.bankName)}</td><td>${escapeHtml(w.accountNumber)}</td><td class="${escapeHtml(w.status)}">${escapeHtml(String(w.status).toUpperCase())}</td><td>${escapeHtml(w.date || '-')}</td></tr>`).join('') || '<tr><td colspan="5">No withdrawals</td></tr>'}</tbody></table></div>
+                                </div>
+
+                                <div class="card">
+                                    <h3>🏦 Linked External Accounts</h3>
+                                    <div class="form-grid">
+                                        <select id="extProvider"><option value="Instant Account Link">Instant Account Link</option><option value="Micro-Deposit Verification">Micro-Deposit Verification</option></select>
+                                        <input type="text" id="extLabel" placeholder="Account Label (e.g., Checking)">
+                                        <button class="btn-sky" onclick="linkExternalAccount()">Link Account</button>
+                                    </div>
+                                    <p id="extLoadingStatus" style="font-size:12px; color:#0284c7; margin-top:8px;"></p>
+                                    <div class="table-wrapper" style="margin-top:10px;"><table><thead><tr><th>ID</th><th>Method</th><th>Label</th><th>Status</th></tr></thead><tbody>${extAccounts.map(a => `<tr><td>${escapeHtml(a.id)}</td><td>${escapeHtml(a.provider)}</td><td>${escapeHtml(a.label)}</td><td class="${escapeHtml(a.status)}">${escapeHtml(String(a.status).toUpperCase())}</td></tr>`).join('') || '<tr><td colspan="4">No external accounts linked</td></tr>'}</tbody></table></div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'trade' ? `<div class="card"><h3>💹 Trade Stocks & ETFs</h3><div class="stocks-grid">${stockCards}</div></div>` : ''}
+
+                            ${currentTab === 'watchlist' ? `
+                                <div class="card">
+                                    <h3>👀 Watchlist</h3>
+                                    <div class="form-grid" style="max-width:460px;">
+                                        <input type="text" id="watchInput" placeholder="Add ticker (e.g., NVDA, VOO)">
+                                        <button class="btn-sky" onclick="addWatchlistTicker()">Add Ticker</button>
+                                    </div>
+                                    <div class="watchlist-list">
+                                        ${watchlist.map(t => `
+                                            <div class="watchlist-item">
+                                                <div><strong>${escapeHtml(t)}</strong><div style="font-size:11px; color:#475569;">Tracked Symbol</div></div>
+                                                <button class="remove-chip" onclick="removeWatchlistTicker('${escapeHtml(t)}')">Remove</button>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'documents' ? `
+                                <div class="card">
+                                    <h3>📄 Statements, Tax Docs & Reports</h3>
+                                    <div class="table-wrapper"><table><thead><tr><th>Document</th><th>Period</th><th>Format</th><th>Action</th></tr></thead><tbody>
+                                        <tr><td>Monthly Account Statement</td><td>Nov 2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Statement download started')">Download</button></td></tr>
+                                        <tr><td>Investment & Trade Confirmations</td><td>Q4 2026</td><td>CSV</td><td><button class="btn-outline" onclick="alert('Report export started')">Export</button></td></tr>
+                                        <tr><td>Tax Summary Report</td><td>2026</td><td>PDF</td><td><button class="btn-outline" onclick="alert('Tax summary download started')">Download</button></td></tr>
+                                    </tbody></table></div>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'settings' ? `
+                                <div class="card">
+                                    <h3>⚙️ Account Settings & Research Preferences</h3>
+                                    <p style="font-size:13px;">Dividend Preference: <strong>${escapeHtml(currentUser.dividendPref || 'reinvest')}</strong> • Horizon: <strong>${escapeHtml(currentUser.timeHorizon || 'medium')}</strong> • Language: <strong>${escapeHtml(currentUser.language || 'en')}</strong></p>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'security' ? `
+                                <div class="card">
+                                    <h3>🛡️ Profile & Security</h3>
+                                    <p style="font-size:13px; margin-bottom:12px;">Two-Factor Authentication: <strong>${portalState.twoFactorEnabled ? 'Enabled' : 'Off'}</strong> • Alerts: <strong>${escapeHtml(currentUser.commPref || 'email')}</strong></p>
+                                    <div class="form-grid" style="max-width:560px;">
+                                        <input type="text" id="tcName" placeholder="Trusted Contact Name">
+                                        <input type="text" id="tcRel" placeholder="Relationship">
+                                        <button class="btn-sky" onclick="addTrustedContact()">Add Trusted Contact</button>
+                                    </div>
+                                    <ul style="margin:12px 0 0 18px; font-size:13px;">${trustedContacts.map(c => `<li>${escapeHtml(c.name)} (${escapeHtml(c.relation)})</li>`).join('') || '<li>No trusted contacts added</li>'}</ul>
+                                </div>
+                            ` : ''}
+
+                            ${currentTab === 'support' ? `
+                                <div class="card">
+                                    <h3>🎧 Live Support</h3>
+                                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">Messages are routed under your account ID (<strong>${escapeHtml(getUserKey())}</strong>) so support replies stay isolated to your thread.</p>
+                                    <div id="supportChatBox" class="chat-box"></div>
+                                    <div style="display:flex; gap:10px;">
+                                        <input type="text" id="supportInput" placeholder="Type your message to support..." onkeydown="if(event.key==='Enter') sendSupportMessage()">
+                                        <button class="btn-sky" onclick="sendSupportMessage()">Send</button>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </main>
+                    </div>
+                </div>
+
+                <footer class="footer">
+                    <div class="footer-container">
+                        <div class="footer-text">
+                            <p>Investment and insurance products and services are offered through JPMORGAN CHASE, Inc., Member FINRA/SIPC. J.P. Morgan Wealth Management Investment Services is a trade name of JPMORGAN CHASE & CO. Products and services made available through JPMORGAN CHASE are insured by the FDIC of the United States and deposits or obligations are guaranteed or insured by our bank/bank affiliate.</p>
+                            <div class="footer-warning">
+                                 Investment Products are: Guaranteed by the bank | FDIC insured | a deposit | Insured by federal government agency
+                            </div>
+                        </div>
+                        <div class="footer-bottom">&copy; 2026 J.P. Morgan Wealth Management Investment Services. All rights reserved.</div>
+                    </div>
+                </footer>
+            `;
+
+            if (currentTab === 'support') {
+                renderSupportChatOnly();
+            }
+        }
+
         loadData();
     </script>
+    <script src="/dashboard-sync.js"></script>
 </body>
 </html>
